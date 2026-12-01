@@ -1,5 +1,36 @@
 import { Pass } from "./pass";
+import { findItem, type MenuItem } from "./menu";
 export { Pass };
+
+
+/** Fills the shared dish page with one dish's title, description, link preview and structured data. */
+function dishPage(page: Response, item: MenuItem, site: string): Response {
+  const url = `${site}/menu/${item.id}`;
+  const title = `${item.name} · Fieldfare`;
+  const desc = `${item.desc} ${(item.price / 100).toLocaleString("en-GB", { style: "currency", currency: "GBP" })}. Order online for pickup from Fieldfare on Church Street, Stoke Newington, and pay when you collect.`;
+  const ld = {
+    "@context": "https://schema.org", "@type": "MenuItem", name: item.name, description: item.desc, image: site + item.img, url,
+    offers: { "@type": "Offer", price: (item.price / 100).toFixed(2), priceCurrency: "GBP" },
+    ...(item.tags.includes("Vegan") ? { suitableForDiet: "https://schema.org/VeganDiet" } : item.tags.includes("Vegetarian") ? { suitableForDiet: "https://schema.org/VegetarianDiet" } : {}),
+  };
+  const set = (v: string) => ({ element(el: Element) { el.setAttribute("content", v); } });
+  const res = new HTMLRewriter()
+    .on("title", { element(el) { el.setInnerContent(title); } })
+    .on('meta[name="description"]', set(desc))
+    .on('meta[property="og:title"]', set(title))
+    .on('meta[property="og:description"]', set(desc))
+    .on('meta[property="og:url"]', set(url))
+    .on('meta[property="og:image"]', set(site + item.img))
+    .on('meta[property="og:type"]', set("product"))
+    .on('link[rel="canonical"]', { element(el) { el.setAttribute("href", url); } })
+    .on("head", { element(el) { el.append(`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`, { html: true }); } })
+    .on("#pName", { element(el) { el.setInnerContent(item.name); } })
+    .on("#pImg", { element(el) { el.setAttribute("src", item.img); el.setAttribute("alt", item.name); } })
+    .transform(page);
+  const headers = new Headers(res.headers);
+  headers.set("cache-control", "public, max-age=300");
+  return new Response(res.body, { status: 200, headers });
+}
 
 type Role = "staff" | "owner";
 const COOKIE = "ff_session";
@@ -61,6 +92,17 @@ export default {
 
     // Each guest's order page is the same HTML; the token in the address picks the order.
     if (p.startsWith("/order/")) return env.ASSETS.fetch(new Request(new URL("/order", url), req));
+
+    // One page per dish, like a shop's product page. The HTML is shared; the title,
+    // description and link preview are filled in here so search engines and shared links see the dish.
+    if (p === "/menu" || p === "/menu/") return Response.redirect(new URL("/#menu", url).toString(), 302);
+    const dishMatch = p.match(/^\/menu\/([a-z0-9-]{2,40})\/?$/);
+    if (dishMatch) {
+      const item = findItem(dishMatch[1]);
+      if (!item) return env.ASSETS.fetch(new Request(new URL("/__no-such-dish", url), req));
+      const page = await env.ASSETS.fetch(new Request(new URL("/dish", url), { headers: req.headers }));
+      return dishPage(page, item, env.SITE_URL || url.origin);
+    }
 
     // Live connections
     if (p === "/ws/kitchen") {

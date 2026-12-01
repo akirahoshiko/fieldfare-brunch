@@ -11,7 +11,7 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/ws/*", "/order/*"]
+    "run_worker_first": ["/api/*", "/ws/*", "/order/*", "/menu", "/menu/*"]
   },
 
   // One Durable Object ("the pass") holds today's orders and pushes every

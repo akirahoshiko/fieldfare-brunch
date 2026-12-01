@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/css/site.css">
-<link rel="stylesheet" href="/css/home.css">
+<link rel="stylesheet" href="/css/shop.css">
 <link rel="preload" as="image" href="/img/room.jpg">
 </head>
 <body>
@@ -35,107 +35,108 @@
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-chef" viewBox="0 0 24 24"><path d="M7 14v6h10v-6"/><path d="M7 14a4 4 0 1 1 1.5-7.7A4 4 0 0 1 15.5 6.3 4 4 0 1 1 17 14Z"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
   <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></symbol>
-  <symbol id="i-egg" viewBox="0 0 24 24"><path d="M12 3c-3.5 0-6.5 5.4-6.5 10A6.5 6.5 0 0 0 12 19.5 6.5 6.5 0 0 0 18.5 13C18.5 8.4 15.5 3 12 3Z"/><circle cx="12" cy="13" r="2.5"/></symbol>
   <symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 13c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4Zm0 0c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4Zm0-4c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4Zm0 0c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4Zm0 8c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4Zm0 0c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4Z"/></symbol>
 </svg>
+
+<div class="announce"><p class="in" id="annText">Pickup only on Church Street, N16 · Pay when you collect</p></div>
 
 <header class="site-head">
   <div class="in">
     <a class="logo" href="/"><b>Fieldfare</b><span>Stoke Newington</span></a>
-    <nav class="links" aria-label="Main"><a href="#menu">Menu</a><a href="#specials">Specials</a><a href="#order">Order ahead</a><a href="#about">About us</a><a href="#visit">Visit us</a></nav>
-    <button class="btn btn-primary sm head-btn" type="button" id="navOrder"><svg class="i"><use href="#i-bag"/></svg><span class="lbl">Your order</span><span class="count" id="navCount">0</span></button>
+    <nav class="links" aria-label="Main"><a href="/#menu">Menu</a><a href="/#favourite">House favourite</a><a href="/#order">Order ahead</a><a href="/#about">About us</a><a href="/#visit">Visit us</a></nav>
+    <button class="cart-btn js-open-order" type="button" aria-label="Your order"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg><span class="lbl">Your order</span><span class="bubble js-count" hidden>0</span></button>
   </div>
 </header>
 
 <main id="top">
-  <!-- Hero with the highlights sitting in its bottom edge (after The Olive & Oak) -->
-  <section class="hero">
+  <!-- Image banner -->
+  <section class="banner">
     <img src="/img/room.jpg" alt="Inside Fieldfare on a weekday morning" fetchpriority="high">
-    <div class="in hero-in">
-      <div class="hcopy">
+    <div class="in banner-in">
+      <div class="banner-box">
         <span class="where">Brunch on Church Street, N16</span>
         <h1>Good food for slow mornings, <em>ready when you are.</em></h1>
         <p>Eggs, fresh bakes and proper coffee, cooked to order. Order online for pickup and pay when you collect.</p>
-        <div class="hrow"><a class="btn btn-primary" href="#menu" id="heroOrder">Order for pickup <svg class="i"><use href="#i-arrow"/></svg></a><a class="btn btn-light" href="#specials">Today's specials</a></div>
+        <div class="hrow"><a class="btn btn-primary" href="#menu">Order for pickup <svg class="i"><use href="#i-arrow"/></svg></a><a class="btn btn-light" href="#favourite">House favourite</a></div>
         <div class="status" id="heroStatus" aria-live="polite"><span>Checking today's hours…</span></div>
       </div>
-      <ul class="hfeats" aria-label="Good to know">
-        <li><svg class="i"><use href="#i-chef"/></svg><span><b>Cooked to order</b>Made fresh for you</span></li>
-        <li><svg class="i"><use href="#i-clock"/></svg><span><b id="stripWait">Ready in about 15 min</b><span id="stripWaitSub">Or choose a later time</span></span></li>
-        <li><svg class="i"><use href="#i-coin"/></svg><span><b>Pay when you collect</b>Card or cash</span></li>
-        <li><svg class="i"><use href="#i-leaf"/></svg><span><b>Vegan and gluten-free</b>Marked on every dish</span></li>
-      </ul>
     </div>
   </section>
 
-  <!-- Live numbers row (after Verdeo), with real numbers only -->
-  <div class="in">
-    <div class="nums" aria-label="Live from the kitchen">
-      <div class="num"><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span><span><b id="nWait">…</b><small>Wait for food right now</small></span></div>
-      <div class="num"><span class="ic"><svg class="i"><use href="#i-bag"/></svg></span><span><b id="nSlot">…</b><small>Next pickup time</small></span></div>
-      <div class="num"><span class="ic"><svg class="i"><use href="#i-cup"/></svg></span><span><b id="nOpen">…</b><small id="nOpenLabel">Open today</small></span></div>
-      <div class="num"><span class="ic"><svg class="i"><use href="#i-egg"/></svg></span><span><b id="nDishes">…</b><small>Dishes on today</small></span></div>
-    </div>
-  </div>
-
-  <!-- Three photo cards with text on the image (after Goodwish) -->
-  <section class="in sec trio" aria-label="Ways to enjoy Fieldfare">
-    <a class="tcard" href="#order"><img src="/img/shak1.jpg" alt="" loading="lazy"><span class="tx"><b>Order ahead</b><span>Skip the queue. Pick a time and walk straight in.</span><em>Choose a time <svg class="i"><use href="#i-arrow"/></svg></em></span></a>
-    <button class="tcard" type="button" data-tab="bakes"><img src="/img/pastry.jpg" alt="" loading="lazy"><span class="tx"><b>Fresh from 8am</b><span>Buns, croissants and banana bread, baked here every morning.</span><em>See the bakes <svg class="i"><use href="#i-arrow"/></svg></em></span></button>
-    <a class="tcard" href="#visit"><img src="/img/sandwich.jpg" alt="" loading="lazy"><span class="tx"><b>Take it to the park</b><span>Everything is wrapped to go. Clissold Park is five minutes away.</span><em>How to find us <svg class="i"><use href="#i-arrow"/></svg></em></span></a>
+  <!-- Icons with text, live where it can be -->
+  <section class="strip" aria-label="Good to know">
+    <ul class="in">
+      <li><svg class="i"><use href="#i-clock"/></svg><span><b id="sWait">Ready in about 15 minutes</b><small id="sWaitSub">Cooked to order, or pick a later time</small></span></li>
+      <li><svg class="i"><use href="#i-bag"/></svg><span><b id="sSlot">Finding the next pickup…</b><small>Any 15-minute time that's still open</small></span></li>
+      <li><svg class="i"><use href="#i-coin"/></svg><span><b>Pay when you collect</b><small>Card or cash. Nothing is charged online</small></span></li>
+      <li><svg class="i"><use href="#i-leaf"/></svg><span><b>Vegan and gluten-free</b><small>Marked on every dish</small></span></li>
+    </ul>
   </section>
 
-  <!-- Specials as a printed list beside two large photos (after Seasonal plates) -->
-  <section class="in sec specials" id="specials">
-    <div class="sp-text">
-      <span class="eyebrow">From the kitchen</span>
-      <h2>Today's specials</h2>
-      <p>Four plates we think you should try. Tap one to see it and add it to your order.</p>
-      <ul class="sp-list" id="spList"></ul>
-      <a class="link-arrow" href="#menu">See the full menu <svg class="i"><use href="#i-arrow"/></svg></a>
-    </div>
-    <figure class="sp-ph a"><img src="/img/frenchtoast.jpg" alt="Brioche French toast with banana and blueberries" loading="lazy"></figure>
-    <figure class="sp-ph b"><img src="/img/bread.jpg" alt="A table of brunch plates seen from above" loading="lazy"></figure>
+  <!-- Collection list: the menu sections -->
+  <section class="in sec tiles-sec" aria-labelledby="tilesTitle">
+    <div class="row-head"><h2 id="tilesTitle">Browse the menu</h2><a class="link-arrow" href="#menu">See every dish <svg class="i"><use href="#i-arrow"/></svg></a></div>
+    <div class="tiles" id="tiles"></div>
   </section>
 
-  <section class="in sec" id="menu">
-    <div class="shead"><span class="eyebrow">Our menu</span><h2>What we're cooking today</h2><p>Choose a section below. Tap a dish to see the details and pick your bread, milk or extras.</p></div>
-    <div id="menuNotice"></div>
-    <div class="tabbar"><div class="tabs" role="tablist" aria-label="Menu sections" id="tabs"></div></div>
-    <div id="screens"><div class="cards"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div></div>
-    <p class="allergy">Allergies? Every dish lists its allergens, and you can add a note to your order. If you have a severe allergy, please talk to us at the counter before ordering.</p>
-  </section>
-
-  <!-- Order-ahead band with quick time buttons (after the donation amounts on Alone) -->
-  <section class="band" id="order">
-    <img src="/img/barista.jpg" alt="" loading="lazy">
-    <div class="in band-in">
-      <div class="band-tx">
-        <span class="eyebrow light">Ordering ahead</span>
-        <h2>Skip the queue, <em>not breakfast.</em></h2>
-        <p>Choose your food, pick a time, and your order page shows when it's ready. Pay at the counter when you collect.</p>
-        <ol class="mini-steps"><li><span>1</span>Choose your food</li><li><span>2</span>Pick a time</li><li><span>3</span>Collect and pay</li></ol>
+  <!-- Featured product -->
+  <section class="feat-sec" id="favourite" aria-labelledby="fName">
+    <div class="in feat" id="feat">
+      <figure class="feat-media"><img id="fImg" src="/img/shak1.jpg" alt="Turkish eggs" loading="lazy" width="900" height="1000"></figure>
+      <div class="feat-info">
+        <span class="eyebrow">Our house favourite</span>
+        <div class="tags" id="fTags"></div>
+        <h2 id="fName">Turkish eggs</h2>
+        <p class="feat-price" id="fPrice"></p>
+        <p class="lead" id="fDesc"></p>
+        <div id="fBuy" class="buy"><div class="skeleton" style="min-height:120px"></div></div>
+        <p class="allergen" id="fAll"></p>
+        <a class="link-arrow" id="fMore" href="/menu/turkish-eggs">See full details <svg class="i"><use href="#i-arrow"/></svg></a>
       </div>
-      <div class="band-card">
+    </div>
+  </section>
+
+  <!-- Image with text: order ahead -->
+  <section class="in sec iwt" id="order" aria-labelledby="orderTitle">
+    <figure class="iwt-media"><img src="/img/barista.jpg" alt="A barista pouring milk into a flat white" loading="lazy" width="900" height="1000"></figure>
+    <div class="iwt-tx">
+      <span class="eyebrow">Ordering ahead</span>
+      <h2 id="orderTitle">Skip the queue, <em>not breakfast.</em></h2>
+      <p>Choose your food, pick a time, and your order page shows when it's ready. Pay at the counter when you collect.</p>
+      <ol class="mini-steps"><li><span>1</span>Choose your food</li><li><span>2</span>Pick a time</li><li><span>3</span>Collect and pay</li></ol>
+      <div class="slot-card">
         <h3>When would you like it?</h3>
         <div class="qslots" id="bandSlots" role="group" aria-label="Pickup time"><p class="fine">Finding pickup times…</p></div>
         <p class="fine" id="bandNote">You can change this at checkout.</p>
-        <a class="btn btn-primary wide" href="#menu">Choose your food <svg class="i"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </section>
 
-  <!-- Dark green cards with gold icons (after Lapaz) -->
+  <!-- The full menu, like a collection page -->
+  <section class="in sec menu-sec" id="menu" aria-labelledby="menuTitle">
+    <div class="row-head"><div><h2 id="menuTitle">The full menu</h2><p>Tap a dish to see everything about it, or add it straight to your order.</p></div></div>
+    <div id="menuNotice"></div>
+    <div class="toolbar">
+      <nav class="jumps" id="jump" aria-label="Menu sections"></nav>
+      <div class="filters" role="group" aria-label="Show only">
+        <button type="button" class="chip" data-diet="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-diet="Vegetarian" aria-pressed="false">Vegetarian</button>
+        <button type="button" class="chip" data-diet="Vegan" aria-pressed="false">Vegan</button>
+        <button type="button" class="chip" data-diet="Gluten-free" aria-pressed="false">Gluten-free</button>
+        <span class="mcount" id="mCount" aria-live="polite"></span>
+      </div>
+    </div>
+    <div id="catalog"><div class="pgrid"><div class="skeleton tall"></div><div class="skeleton tall"></div><div class="skeleton tall"></div><div class="skeleton tall"></div></div></div>
+    <p class="allergy">Allergies? Every dish lists its allergens, and you can add a note to your order. If you have a severe allergy, please talk to us at the counter before ordering.</p>
+  </section>
+
+  <!-- Multicolumn -->
   <section class="why sec" aria-labelledby="whyTitle">
     <div class="in">
-      <div class="shead light"><span class="eyebrow light">Why people come back</span><h2 id="whyTitle">Small kitchen, good ingredients</h2></div>
+      <div class="row-head center"><h2 id="whyTitle">Small kitchen, good ingredients</h2></div>
       <div class="why-grid">
         <div class="wcard"><span class="wic"><svg class="i"><use href="#i-wheat"/></svg></span><h3>Bread from down the road</h3><p>Sourdough and rye from a neighbourhood bakery, delivered every morning.</p></div>
         <div class="wcard"><span class="wic"><svg class="i"><use href="#i-cup"/></svg></span><h3>Coffee roasted in London</h3><p>A house blend, always a double shot, with oat and soy milk for 40p.</p></div>
@@ -144,25 +145,20 @@
     </div>
   </section>
 
-  <!-- Overlapping tilted photo cards (after Hopenest) -->
-  <section class="about sec" id="about">
-    <div class="in grid">
-      <div class="tilt">
-        <img class="a" src="/img/plating.jpg" alt="Our cook finishing a dish in the kitchen" loading="lazy">
-        <img class="b" src="/img/baristas.jpg" alt="Two of our team behind the counter" loading="lazy">
-        <span class="tilt-badge"><b>12</b>seats at one long table</span>
-      </div>
-      <div>
-        <div class="shead"><span class="eyebrow">About us</span><h2>A small kitchen with a long table</h2></div>
-        <p>Fieldfare is a twelve-seat brunch spot on Church Street. Most weekends there's a queue out the door by ten, so we made it easy to order ahead and walk straight in.</p>
-        <p>Our bread comes from a bakery down the road, the coffee is roasted in London, and the menu changes with the seasons.</p>
-        <span class="sig">See you in the morning.</span>
-      </div>
+  <!-- Image with text: about -->
+  <section class="in sec iwt flip" id="about" aria-labelledby="aboutTitle">
+    <figure class="iwt-media"><img src="/img/plating.jpg" alt="Our cook finishing a dish in the kitchen" loading="lazy" width="900" height="1000"><figcaption><b>12</b>seats at one long table</figcaption></figure>
+    <div class="iwt-tx">
+      <span class="eyebrow">About us</span>
+      <h2 id="aboutTitle">A small kitchen with a long table</h2>
+      <p>Fieldfare is a twelve-seat brunch spot on Church Street. Most weekends there's a queue out the door by ten, so we made it easy to order ahead and walk straight in.</p>
+      <p>Our bread comes from a bakery down the road, the coffee is roasted in London, and the menu changes with the seasons.</p>
+      <span class="sig">See you in the morning.</span>
     </div>
   </section>
 
-  <section class="in sec" id="visit">
-    <div class="shead"><span class="eyebrow">Visit us</span><h2>Opening hours and how to find us</h2></div>
+  <section class="in sec" id="visit" aria-labelledby="visitTitle">
+    <div class="row-head"><h2 id="visitTitle">Opening hours and how to find us</h2></div>
     <div class="visit">
       <div class="vcard"><h3>Opening hours</h3>
         <ul class="hours" id="hours">
@@ -181,9 +177,9 @@
     </div>
   </section>
 
-  <!-- Questions that open and close (after Hopenest) -->
-  <section class="in sec faq" id="faq">
-    <div class="shead"><span class="eyebrow">Good to know</span><h2>Questions we get asked</h2><p>Something else on your mind? Ask us at the counter, we're happy to help.</p></div>
+  <!-- Collapsible content -->
+  <section class="in sec faq" id="faq" aria-labelledby="faqTitle">
+    <div class="row-head"><div><h2 id="faqTitle">Questions we get asked</h2><p>Something else on your mind? Ask us at the counter, we're happy to help.</p></div></div>
     <div class="qa">
       <details><summary>Do you deliver?</summary><p>No, we're pickup only. Order online, choose a time, and collect from the counter on Church Street.</p></details>
       <details><summary>How do I pay?</summary><p>At the counter when you collect, by card or cash. Nothing is charged online.</p></details>
@@ -193,21 +189,27 @@
       <details><summary>What if I need to change my order?</summary><p>Tell us when you arrive, or place a new order and mention it at the counter. If the kitchen hasn't started yet, we'll happily change it.</p></details>
     </div>
   </section>
-</main>
 
-<!-- Column footer (after Verdeo) with a mailing list box (after The Olive & Oak) -->
-<footer class="foot">
-  <div class="in fgrid">
-    <div class="fcol"><a class="logo" href="/"><b>Fieldfare</b></a><p>A small brunch kitchen on Church Street. Cooked to order, ready for pickup.</p></div>
-    <div class="fcol"><h4>Explore</h4><ul><li><a href="#menu">Menu</a></li><li><a href="#specials">Today's specials</a></li><li><a href="#order">Ordering ahead</a></li><li><a href="#faq">Questions</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
-    <div class="fcol"><h4>Opening hours</h4><ul id="fHours"><li>Wednesday to Sunday, 8am to 3pm</li><li>Monday and Tuesday, closed</li></ul></div>
-    <div class="fcol"><h4>Join our mailing list</h4><p>New specials and the odd early opening. No spam.</p>
-      <form class="nl" id="nl" novalidate><label class="sr" for="nlEmail">Email address</label><input id="nlEmail" type="email" autocomplete="email" placeholder="Your email" maxlength="120"><button class="btn btn-primary sm" type="submit">Join</button></form>
+  <!-- Email signup -->
+  <section class="signup" aria-labelledby="nlTitle">
+    <div class="in signup-in">
+      <h2 id="nlTitle">Join our mailing list</h2>
+      <p>New specials and the odd early opening. No spam.</p>
+      <form class="nl" id="nl" novalidate><label class="sr" for="nlEmail">Email address</label><input id="nlEmail" type="email" autocomplete="email" placeholder="Your email" maxlength="120"><button class="btn btn-primary" type="submit">Join</button></form>
       <p class="nl-note">We only use your email for Fieldfare news. <a href="/privacy">Privacy</a></p>
       <p class="nl-msg" id="nlMsg" role="status" aria-live="polite"></p>
     </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="in fgrid">
+    <div class="fcol"><a class="logo" href="/"><b>Fieldfare</b></a><p>A small brunch kitchen on Church Street. Cooked to order, ready for pickup.</p></div>
+    <div class="fcol"><h4>Explore</h4><ul><li><a href="/#menu">Menu</a></li><li><a href="/#favourite">House favourite</a></li><li><a href="/#order">Ordering ahead</a></li><li><a href="/#faq">Questions</a></li></ul></div>
+    <div class="fcol"><h4>Opening hours</h4><ul id="fHours"><li>Wednesday to Sunday, 8am to 3pm</li><li>Monday and Tuesday, closed</li></ul></div>
+    <div class="fcol"><h4>Find us</h4><ul><li>Church Street, Stoke Newington</li><li>London N16</li><li>Pickup only, pay when you collect</li></ul></div>
   </div>
-  <div class="in fbot"><span>© 2026 Fieldfare · Church Street, Stoke Newington, London N16</span><span>A project by Peace Ejiga</span></div>
+  <div class="in fbot"><span>© 2026 Fieldfare · Church Street, Stoke Newington, London N16</span><span><a href="/privacy">Privacy</a> · A project by Peace Ejiga</span></div>
 </footer>
 
 <dialog class="dish" id="dish" aria-labelledby="dTitle">
@@ -217,18 +219,20 @@
       <button class="x" type="button" id="dClose" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
       <div class="tags" id="dTags"></div>
       <h3 id="dTitle">Dish</h3>
+      <p class="feat-price" id="dPrice"></p>
       <p class="lead" id="dDesc"></p>
-      <div class="allergen" id="dAll"></div>
-      <div id="dOpts" style="display:grid;gap:18px"></div>
-      <div class="dfoot"><div class="qty"><button type="button" id="qMinus" aria-label="One less">−</button><output id="qOut">1</output><button type="button" id="qPlus" aria-label="One more">+</button></div><button class="btn btn-dark" type="button" id="dAdd">Add to order, <span id="dTotal">£0.00</span></button></div>
+      <a class="link-arrow" id="dMore" href="/">See full details <svg class="i"><use href="#i-arrow"/></svg></a>
+      <p class="allergen" id="dAll"></p>
+      <div class="buy" id="dBuy"></div>
     </div>
   </div>
 </dialog>
 
-<div class="obar" id="obar" role="status" aria-live="polite"><span class="sum"><span id="oItems">0 items</span><b id="oTotal">£0.00</b></span><button class="btn btn-primary sm" type="button" id="oOpen">View order</button></div>
+<div class="obar" id="obar" role="status" aria-live="polite"><span class="sum"><span id="oItems">0 items</span><b id="oTotal">£0.00</b></span><button class="btn btn-primary sm js-open-order" type="button">View order</button></div>
 <dialog class="panel" id="panel" aria-labelledby="pTitle"><div class="pn" id="pn"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="/js/shop.js" defer></script>
 <script src="/js/home.js" defer></script>
 </body>
 </html>
