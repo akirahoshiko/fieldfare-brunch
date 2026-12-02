@@ -167,7 +167,7 @@
           var it = FF.ITEMS[l.id];
           return '<li><a href="/menu/' + it.id + '" tabindex="-1" aria-hidden="true"><img src="' + it.img + '" alt=""></a><div><a class="ln" href="/menu/' + it.id + '">' + esc(it.name) + "</a><small>" + esc(l.labels.join(", ") || "As it comes") + " · " + gbp(l.unit) + '</small><div class="lq"><div class="qty sm"><button type="button" data-dec="' + i + '" aria-label="One less ' + esc(it.name) + '">−</button><output>' + l.qty + '</output><button type="button" data-inc="' + i + '" aria-label="One more ' + esc(it.name) + '"' + (l.qty >= 10 ? " disabled" : "") + '>+</button></div><button class="rm" type="button" data-rm="' + i + '">Remove</button></div></div><span class="price">' + gbp(l.unit * l.qty) + "</span></li>";
         }).join("") + "</ul>" : '<div class="empty">' + ic("bag") + "<b>Your order is empty</b><span>Add something from the menu to get started.</span></div>") +
-        '<div class="pfoot"><div class="tot"><span>Total to pay at pickup</span><b>' + gbp(total()) + '</b></div><p class="fine">Nothing is charged online. Pay by card or cash when you collect.</p>' +
+        '<div class="pfoot"><div class="tot"><span>Total to pay at pickup</span><b>' + gbp(total()) + '</b></div><p class="fine">Prices include VAT. Nothing is charged online; pay by card or cash when you collect.</p>' +
         (n ? '<button class="btn btn-primary wide" type="button" data-go="details">Continue to checkout ' + ic("arrow") + '</button><a class="view-cart" href="/cart">View cart</a>' : '<button class="btn btn-dark wide" type="button" data-browse>Browse the menu</button>') + "</div>";
       return;
     }
@@ -194,7 +194,7 @@
       '<div class="field"><label for="fNotes">Notes for the kitchen <small>(optional)</small></label><textarea id="fNotes" maxlength="300" placeholder="Allergies or anything else we should know">' + esc(info.notes) + "</textarea></div>" +
       '<div class="tot"><span>' + n + (n === 1 ? " item" : " items") + ", pay at pickup</span><b>" + gbp(total()) + "</b></div>" +
       '<p class="notice err form-error" id="eForm" hidden></p>' +
-      '<button class="btn btn-primary wide" type="button" id="place"' + (busy ? " disabled" : "") + ">" + (busy ? "Sending your order…" : "Place order") + '</button><p class="fine">By placing your order you agree to collect and pay for it at the counter. We use your details only for this order. <a href="/privacy" target="_blank" style="text-decoration:underline">Privacy</a></p>';
+      '<button class="btn btn-primary wide" type="button" id="place"' + (busy ? " disabled" : "") + ">" + (busy ? "Sending your order…" : "Place order") + '</button><p class="fine">By placing your order you agree to collect and pay for it at the counter. See our <a href="/terms" target="_blank" style="text-decoration:underline">ordering terms</a> and <a href="/privacy" target="_blank" style="text-decoration:underline">privacy policy</a>.</p>';
   }
   function loadSlots() {
     slots = null; draw();
@@ -344,7 +344,7 @@
     cartPage.innerHTML = '<div class="cartp-lines"><div class="cartp-head"><span>Dish</span><span>Quantity</span><span>Total</span></div>' + order.map(function (l, i) {
       var it = FF.ITEMS[l.id];
       return '<div class="cartp-row"><a class="cartp-dish" href="/menu/' + it.id + '"><img src="' + it.img + '" alt=""><span><b>' + esc(it.name) + "</b><small>" + esc(l.labels.join(", ") || "As it comes") + " · " + gbp(l.unit) + '</small></span></a><div class="lq"><div class="qty sm"><button type="button" data-cdec="' + i + '" aria-label="One less ' + esc(it.name) + '">−</button><output>' + l.qty + '</output><button type="button" data-cinc="' + i + '" aria-label="One more ' + esc(it.name) + '"' + (l.qty >= 10 ? " disabled" : "") + '>+</button></div><button class="rm" type="button" data-crm="' + i + '">Remove</button></div><span class="price">' + gbp(l.unit * l.qty) + "</span></div>";
-    }).join("") + '</div><aside class="cartp-sum"><div class="tot"><span>Total to pay at pickup</span><b>' + gbp(total()) + '</b></div><p class="fine">Nothing is charged online. Pay by card or cash when you collect.</p><button class="btn btn-primary wide" type="button" data-checkout>Check out ' + ic("arrow") + '</button><a class="link-arrow" href="/menu">Keep browsing ' + ic("arrow") + "</a></aside>";
+    }).join("") + '</div><aside class="cartp-sum"><div class="tot"><span>Total to pay at pickup</span><b>' + gbp(total()) + '</b></div><p class="fine">Prices include VAT. Nothing is charged online; pay by card or cash when you collect.</p><button class="btn btn-primary wide" type="button" data-checkout>Check out ' + ic("arrow") + '</button><a class="link-arrow" href="/menu">Keep browsing ' + ic("arrow") + "</a></aside>";
   }
   FF.ready(drawCartPage);
   if (cartPage) cartPage.addEventListener("click", function (e) {

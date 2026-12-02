@@ -101,7 +101,7 @@ const footer = `
 <footer class="foot">
   <div class="in fgrid">
     <div class="fcol"><a class="logo" href="/"><b>Fieldfare</b></a><p>A small brunch kitchen on Church Street. Cooked to order, ready for pickup.</p></div>
-    <div class="fcol"><h4>Explore</h4><ul><li><a href="/menu">Menu</a></li><li><a href="/pickup">Order ahead</a></li><li><a href="/about">About us</a></li><li><a href="/visit">Visit us</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+    <div class="fcol"><h4>Explore</h4><ul><li><a href="/menu">Menu</a></li><li><a href="/pickup">Order ahead</a></li><li><a href="/about">About us</a></li><li><a href="/visit">Visit us</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Ordering terms</a></li></ul></div>
     <div class="fcol"><h4>Opening hours</h4><ul id="fHours"><li>Wednesday to Sunday, 8am to 3pm</li><li>Monday and Tuesday, closed</li></ul></div>
     <div class="fcol"><h4>Find us</h4><ul><li>Church Street, Stoke Newington</li><li>London N16</li><li>Pickup only, pay when you collect</li></ul></div>
   </div>
@@ -453,6 +453,123 @@ ${ctaBand("Order ahead", "Your food will be ready at the counter when you arrive
 ${signup}
 </main>
 ` + footer + scripts(["home.js"]);
+
+pages["privacy.html"] = head({ title: "Privacy · Fieldfare", desc: "How Fieldfare uses the details you give when you order or join the mailing list.", path: "/privacy" }) + header("") + `
+<main id="main">
+  <section class="phead slim">
+    <div class="in phead-in">
+      <div class="phead-tx">
+        <nav class="crumbs" aria-label="You are here"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Privacy policy</span></nav>
+        <h1>Privacy policy</h1>
+        <p>Last updated 3 December 2026.</p>
+      </div>
+    </div>
+  </section>
+  <article class="in legal">
+    <p class="legal-lead">This page explains what happens to the details you give us when you order, join our mailing list or browse this website. We only use them to make your order and keep you posted, and we never sell them.</p>
+
+    <h2>Who we are</h2>
+    <p>Fieldfare is a brunch kitchen on Church Street, Stoke Newington, London N16. This website is built and run for Fieldfare by Peace Ejiga, who is responsible for your details. You can reach us about anything on this page at <a href="mailto:peaceomachunyiejiga@gmail.com">peaceomachunyiejiga@gmail.com</a>.</p>
+
+    <h2>What we collect</h2>
+    <ul>
+      <li><b>When you order:</b> your name, phone number, the dishes and pickup time you choose, and any note for the kitchen. Your email address too, if you choose to give it.</li>
+      <li><b>When you join the mailing list:</b> your email address.</li>
+      <li><b>To protect the order form from spam:</b> a scrambled, one-way version of your internet (IP) address, kept for 15 minutes and never stored in a readable form.</li>
+      <li><b>On your own device:</b> your order in progress, the pickup time you picked, the details you typed at checkout and links to your recent orders, so they're still there if you leave the page. These stay in your browser, are never sent to us until you place an order, and you can clear them at any time in your browser settings.</li>
+    </ul>
+
+    <h2>Why we use it, and our legal reasons</h2>
+    <ul>
+      <li><b>To prepare your order,</b> call out your name when it's ready, and phone you if there's a problem with it. We need these details to provide the order you asked for.</li>
+      <li><b>To email your confirmation and tell you when your order is ready,</b> only if you gave an email address. This is part of providing your order.</li>
+      <li><b>To send news about specials and opening times,</b> only if you joined the mailing list. You can leave at any time, and we'll remove you straight away.</li>
+      <li><b>To keep simple records</b> of orders and daily totals for running the kitchen and for our accounts, which is in our legitimate interest and required for tax records.</li>
+    </ul>
+
+    <h2>Who else handles it</h2>
+    <p>We use a small number of trusted services to run the website and the kitchen. They handle your details only to provide their service to us:</p>
+    <ul>
+      <li><b>Cloudflare</b> hosts this website and stores orders.</li>
+      <li><b>Google</b> sends order emails (Gmail) and keeps our order log (Google Sheets). The page text also loads fonts from Google Fonts, which means your browser shares your IP address with Google when it downloads them.</li>
+      <li><b>Telegram</b> carries a short alert to our team when a new order comes in.</li>
+    </ul>
+    <p>Some of these services may process data outside the UK. When they do, they use the safeguards UK data protection law requires, such as the UK's approved contract terms.</p>
+
+    <h2>Cookies</h2>
+    <p>We don't use advertising, analytics or tracking cookies. The only cookie on this website is a sign-in cookie for our staff on the kitchen and owner pages, which is needed for those pages to work. Customers never receive it.</p>
+
+    <h2>How long we keep it</h2>
+    <p>Orders are kept for 12 months for our records, then deleted automatically. Spam-protection data is deleted after 15 minutes. You stay on the mailing list until you ask to leave.</p>
+
+    <h2>Your rights</h2>
+    <p>You can ask to see, correct or delete the details we hold about you, ask us to stop using them, or leave the mailing list, at any time. Email <a href="mailto:peaceomachunyiejiga@gmail.com">peaceomachunyiejiga@gmail.com</a> and we'll reply within one month. If you're unhappy with how we've handled your details, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a> or on 0303 123 1113.</p>
+
+    <h2>Changes to this page</h2>
+    <p>If we change how we use your details, we'll update this page and the date at the top.</p>
+  </article>
+</main>
+` + footer + scripts([]);
+
+pages["terms.html"] = head({ title: "Ordering terms · Fieldfare", desc: "The terms for ordering food and drinks for pickup from Fieldfare in Stoke Newington.", path: "/terms" }) + header("") + `
+<main id="main">
+  <section class="phead slim">
+    <div class="in phead-in">
+      <div class="phead-tx">
+        <nav class="crumbs" aria-label="You are here"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Ordering terms</span></nav>
+        <h1>Ordering terms</h1>
+        <p>Last updated 3 December 2026.</p>
+      </div>
+    </div>
+  </section>
+  <article class="in legal">
+    <p class="legal-lead">These terms apply when you order food or drinks for pickup on this website. Please read them before you place an order. They don't affect your legal rights as a customer.</p>
+
+    <h2>Who we are</h2>
+    <p>Fieldfare is a brunch kitchen on Church Street, Stoke Newington, London N16. You can contact us at <a href="mailto:peaceomachunyiejiga@gmail.com">peaceomachunyiejiga@gmail.com</a>.</p>
+
+    <h2>Placing an order</h2>
+    <ul>
+      <li>We're pickup only. We don't deliver.</li>
+      <li>When you place an order you'll see an order number and your own order page, which shows when your food is being prepared and when it's ready. Your order is accepted once you see that page.</li>
+      <li>Online orders close 30 minutes before we close. When we're closed you can order ahead for our next opening day.</li>
+    </ul>
+
+    <h2>Prices and paying</h2>
+    <ul>
+      <li>All prices are in pounds sterling and include VAT.</li>
+      <li>Nothing is charged online. You pay at the counter when you collect, by card, contactless or cash.</li>
+      <li>The price you pay is the price shown when you placed your order. If we make a mistake with a price, we'll tell you before you pay.</li>
+    </ul>
+
+    <h2>Collecting your order</h2>
+    <ul>
+      <li>Give your name at the counter at your pickup time. If you chose "as soon as possible", your order page shows when it's ready.</li>
+      <li>We keep your order for 30 minutes after your pickup time. After that we may not be able to keep it, as everything is cooked fresh.</li>
+    </ul>
+
+    <h2>Changes, cancellations and sold-out dishes</h2>
+    <ul>
+      <li>If you need to change or cancel your order, tell us as soon as you can at the counter or by email. If the kitchen hasn't started it yet, we'll happily change or cancel it.</li>
+      <li>Because our food is made to order to be eaten straight away, the 14-day cancellation period for online purchases doesn't apply to it.</li>
+      <li>If something sells out after you've ordered, we'll tell you when you arrive and you won't be charged for it.</li>
+      <li>If anything is wrong with your food, tell us at the counter and we'll put it right.</li>
+    </ul>
+
+    <h2>Allergies</h2>
+    <p>Every dish lists the 14 main allergens it contains, on the dish page and before you add it to your order. Our kitchen also handles nuts, gluten, dairy, eggs, sesame and soya, so we can't promise that any dish is completely free of them. If you have a severe allergy, please talk to us before ordering. You can add a note for the kitchen at checkout.</p>
+
+    <h2>Photos and descriptions</h2>
+    <p>Photos show how our dishes are typically served. Some are stock photographs, so the dish you receive may look a little different. Ingredients can change with the seasons; the dish page always shows the current description and allergens.</p>
+
+    <h2>Your details</h2>
+    <p>We use the details you give us only to make and manage your order. Our <a href="/privacy">privacy policy</a> explains how.</p>
+
+    <h2>The law</h2>
+    <p>These terms are governed by the law of England and Wales. Nothing in them affects your legal rights as a consumer.</p>
+  </article>
+</main>
+` + footer + scripts([]);
 
 pages["cart.html"] = head({ title: "Your order · Fieldfare", desc: "Your Fieldfare order. Choose a pickup time and pay when you collect.", path: "/cart" }) + header("") + `
 <main id="main">

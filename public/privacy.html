@@ -6,61 +6,162 @@
 <title>Privacy · Fieldfare</title>
 <meta name="description" content="How Fieldfare uses the details you give when you order or join the mailing list.">
 <meta name="theme-color" content="#14120F">
+<link rel="canonical" href="https://fieldfare-brunch.peaceomachunyiejiga.workers.dev/privacy">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fieldfare">
+<meta property="og:title" content="Privacy · Fieldfare">
+<meta property="og:description" content="How Fieldfare uses the details you give when you order or join the mailing list.">
+<meta property="og:url" content="https://fieldfare-brunch.peaceomachunyiejiga.workers.dev/privacy">
+<meta property="og:image" content="https://fieldfare-brunch.peaceomachunyiejiga.workers.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/css/site.css">
-<style>
-  .legal{max-width:720px;padding-block:48px 80px}
-  .legal h1{font-size:clamp(36px,4vw,48px);margin-bottom:8px}
-  .legal h2{font-size:26px;margin:32px 0 8px}
-  .legal p,.legal li{color:var(--mute);font-size:16px}
-  .legal ul{padding-left:20px;display:grid;gap:6px}
-  .legal a{color:var(--green2);text-decoration:underline;text-underline-offset:3px}
-</style>
+<link rel="stylesheet" href="/css/shop.css">
 </head>
 <body>
-<header class="site-head"><div class="in" style="grid-template-columns:1fr auto"><a class="logo" href="/"><b>Fieldfare</b><span>Stoke Newington</span></a><a class="btn btn-light sm" href="/menu">Back to the menu</a></div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19 13 11"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></symbol>
+  <symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 13c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4Zm0 0c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4Zm0-4c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4Zm0 0c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4Zm0 8c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4Zm0 0c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-chef" viewBox="0 0 24 24"><path d="M7 14v6h10v-6"/><path d="M7 14a4 4 0 1 1 1.5-7.7A4 4 0 0 1 15.5 6.3 4 4 0 1 1 17 14Z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 11h12M9 20l-2 2M15 20l2 2M9 16v4M15 16v4"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="7" cy="10" r="1.8"/><circle cx="17" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><path d="M12 12c-3 0-5 3.5-5 5.5S9 20 12 20s5-.5 5-2.5S15 12 12 12Z"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<div class="announce"><p class="in" id="annText">Pickup only on Church Street, N16 · Pay when you collect</p></div>
 
-<main class="in legal">
-  <h1>Your privacy</h1>
-  <p>Last updated 17 November 2026. This page explains what we do with the details you give us when you order or join our mailing list. In short: we only use them to make your order and keep you posted, and we never sell them.</p>
+<header class="site-head">
+  <div class="in">
+    <button class="nav-btn" type="button" id="navBtn" aria-label="Open the menu" aria-controls="navd"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <a class="logo" href="/"><b>Fieldfare</b><span>Stoke Newington</span></a>
+    <nav class="links" aria-label="Main"><a href="/menu">Menu</a><a href="/pickup">Order ahead</a><a href="/about">About</a><a href="/visit">Visit</a></nav>
+    <div class="head-tools"><button class="icon-btn" type="button" id="searchBtn" aria-label="Search the menu" aria-controls="searchd"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button>
+    <button class="cart-btn js-open-order" type="button" aria-label="Your order"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg><span class="lbl">Your order</span><span class="bubble js-count" hidden>0</span></button></div>
+  </div>
+</header>
 
-  <h2>What we collect</h2>
-  <ul>
-    <li><b>When you order:</b> your name, phone number, your order and any note for the kitchen. Your email too, if you choose to give it.</li>
-    <li><b>When you join the mailing list:</b> your email address.</li>
-    <li><b>On this device:</b> your order in progress and the details you typed, so they're still there if you leave the page. These stay in your browser and you can clear them at any time.</li>
-  </ul>
+<dialog class="navd" id="navd" aria-label="Site menu">
+  <div class="navd-in">
+    <div class="navd-top"><a class="logo" href="/"><b>Fieldfare</b></a><button class="x" type="button" data-close-nav aria-label="Close the menu"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <nav aria-label="Site"><a href="/">Home</a><a href="/menu">Menu</a><a href="/pickup">Order ahead</a><a href="/about">About</a><a href="/visit">Visit</a></nav>
+    <a class="btn btn-primary wide" href="/menu">Order for pickup <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <p class="fine">Church Street, Stoke Newington, London N16. Pickup only, pay when you collect.</p>
+  </div>
+</dialog>
 
-  <h2>Why we use it</h2>
-  <ul>
-    <li>To prepare your order and call out your name when it's ready.</li>
-    <li>To phone you if there's a problem with your order.</li>
-    <li>To email your confirmation and tell you when your order is ready, if you gave an email.</li>
-    <li>To send occasional news about specials and opening times, only if you joined the mailing list.</li>
-  </ul>
+<dialog class="searchd" id="searchd" aria-label="Search the menu">
+  <div class="in searchd-in">
+    <div class="search-row"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><label class="sr" for="q">Search the menu</label><input id="q" type="search" placeholder="Search dishes, e.g. eggs, jollof, latte" autocomplete="off" maxlength="40"><button class="x" type="button" data-close-search aria-label="Close search"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="search-res" id="searchRes" aria-live="polite"></div>
+  </div>
+</dialog>
 
-  <h2>Who else handles it</h2>
-  <p>The website runs on Cloudflare. Order emails are sent with Google Gmail, and our order log is kept in Google Sheets. They handle your details only to provide those services to us. We don't use advertising or tracking cookies.</p>
+<main id="main">
+  <section class="phead slim">
+    <div class="in phead-in">
+      <div class="phead-tx">
+        <nav class="crumbs" aria-label="You are here"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Privacy policy</span></nav>
+        <h1>Privacy policy</h1>
+        <p>Last updated 3 December 2026.</p>
+      </div>
+    </div>
+  </section>
+  <article class="in legal">
+    <p class="legal-lead">This page explains what happens to the details you give us when you order, join our mailing list or browse this website. We only use them to make your order and keep you posted, and we never sell them.</p>
 
-  <h2>How long we keep it</h2>
-  <p>Orders are kept for 12 months for our records, then deleted automatically. You stay on the mailing list until you ask to leave.</p>
+    <h2>Who we are</h2>
+    <p>Fieldfare is a brunch kitchen on Church Street, Stoke Newington, London N16. This website is built and run for Fieldfare by Peace Ejiga, who is responsible for your details. You can reach us about anything on this page at <a href="mailto:peaceomachunyiejiga@gmail.com">peaceomachunyiejiga@gmail.com</a>.</p>
 
-  <h2>Your choices</h2>
-  <p>You can ask to see, correct or delete the details we hold about you, or to leave the mailing list, at any time. Email <a href="mailto:peaceomachunyiejiga@gmail.com">peaceomachunyiejiga@gmail.com</a> and we'll do it within a month. If you're unhappy with how we've handled your details, you can contact the Information Commissioner's Office at <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>.</p>
+    <h2>What we collect</h2>
+    <ul>
+      <li><b>When you order:</b> your name, phone number, the dishes and pickup time you choose, and any note for the kitchen. Your email address too, if you choose to give it.</li>
+      <li><b>When you join the mailing list:</b> your email address.</li>
+      <li><b>To protect the order form from spam:</b> a scrambled, one-way version of your internet (IP) address, kept for 15 minutes and never stored in a readable form.</li>
+      <li><b>On your own device:</b> your order in progress, the pickup time you picked, the details you typed at checkout and links to your recent orders, so they're still there if you leave the page. These stay in your browser, are never sent to us until you place an order, and you can clear them at any time in your browser settings.</li>
+    </ul>
 
-  <h2>Who we are</h2>
-  <p>This website is built and run by Peace Ejiga for Fieldfare, Church Street, Stoke Newington, London N16.</p>
+    <h2>Why we use it, and our legal reasons</h2>
+    <ul>
+      <li><b>To prepare your order,</b> call out your name when it's ready, and phone you if there's a problem with it. We need these details to provide the order you asked for.</li>
+      <li><b>To email your confirmation and tell you when your order is ready,</b> only if you gave an email address. This is part of providing your order.</li>
+      <li><b>To send news about specials and opening times,</b> only if you joined the mailing list. You can leave at any time, and we'll remove you straight away.</li>
+      <li><b>To keep simple records</b> of orders and daily totals for running the kitchen and for our accounts, which is in our legitimate interest and required for tax records.</li>
+    </ul>
+
+    <h2>Who else handles it</h2>
+    <p>We use a small number of trusted services to run the website and the kitchen. They handle your details only to provide their service to us:</p>
+    <ul>
+      <li><b>Cloudflare</b> hosts this website and stores orders.</li>
+      <li><b>Google</b> sends order emails (Gmail) and keeps our order log (Google Sheets). The page text also loads fonts from Google Fonts, which means your browser shares your IP address with Google when it downloads them.</li>
+      <li><b>Telegram</b> carries a short alert to our team when a new order comes in.</li>
+    </ul>
+    <p>Some of these services may process data outside the UK. When they do, they use the safeguards UK data protection law requires, such as the UK's approved contract terms.</p>
+
+    <h2>Cookies</h2>
+    <p>We don't use advertising, analytics or tracking cookies. The only cookie on this website is a sign-in cookie for our staff on the kitchen and owner pages, which is needed for those pages to work. Customers never receive it.</p>
+
+    <h2>How long we keep it</h2>
+    <p>Orders are kept for 12 months for our records, then deleted automatically. Spam-protection data is deleted after 15 minutes. You stay on the mailing list until you ask to leave.</p>
+
+    <h2>Your rights</h2>
+    <p>You can ask to see, correct or delete the details we hold about you, ask us to stop using them, or leave the mailing list, at any time. Email <a href="mailto:peaceomachunyiejiga@gmail.com">peaceomachunyiejiga@gmail.com</a> and we'll reply within one month. If you're unhappy with how we've handled your details, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a> or on 0303 123 1113.</p>
+
+    <h2>Changes to this page</h2>
+    <p>If we change how we use your details, we'll update this page and the date at the top.</p>
+  </article>
 </main>
 
-<footer>
-  <div class="in">
-    <a class="logo" href="/"><b>Fieldfare</b></a>
-    <nav aria-label="Footer"><a href="/menu">Menu</a><a href="/visit">Opening hours</a><a href="/privacy">Privacy</a></nav>
-    <div class="credit"><span>© 2026 Fieldfare</span><span>A project by Peace Ejiga</span></div>
+<footer class="foot">
+  <div class="in fgrid">
+    <div class="fcol"><a class="logo" href="/"><b>Fieldfare</b></a><p>A small brunch kitchen on Church Street. Cooked to order, ready for pickup.</p></div>
+    <div class="fcol"><h4>Explore</h4><ul><li><a href="/menu">Menu</a></li><li><a href="/pickup">Order ahead</a></li><li><a href="/about">About us</a></li><li><a href="/visit">Visit us</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Ordering terms</a></li></ul></div>
+    <div class="fcol"><h4>Opening hours</h4><ul id="fHours"><li>Wednesday to Sunday, 8am to 3pm</li><li>Monday and Tuesday, closed</li></ul></div>
+    <div class="fcol"><h4>Find us</h4><ul><li>Church Street, Stoke Newington</li><li>London N16</li><li>Pickup only, pay when you collect</li></ul></div>
   </div>
+  <div class="in fbot"><span>© 2026 Fieldfare · Church Street, Stoke Newington, London N16</span><span>Website by Peace Ejiga</span></div>
 </footer>
+
+<dialog class="dish" id="dish" aria-labelledby="dTitle">
+  <div class="dwrap">
+    <div class="dimg"><img id="dImg" alt=""></div>
+    <div class="dbody">
+      <button class="x" type="button" id="dClose" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <div class="tags" id="dTags"></div>
+      <h3 id="dTitle">Dish</h3>
+      <p class="feat-price" id="dPrice"></p>
+      <p class="lead" id="dDesc"></p>
+      <a class="link-arrow" id="dMore" href="/menu">See full details <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <p class="allergen" id="dAll"></p>
+      <div class="buy" id="dBuy"></div>
+    </div>
+  </div>
+</dialog>
+
+<div class="obar" id="obar" role="status" aria-live="polite"><span class="sum"><span id="oItems">0 items</span><b id="oTotal">£0.00</b></span><button class="btn btn-primary sm js-open-order" type="button">View order</button></div>
+<dialog class="panel" id="panel" aria-labelledby="pTitle"><div class="pn" id="pn"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/js/shop.js" defer></script>
+
 </body>
 </html>
