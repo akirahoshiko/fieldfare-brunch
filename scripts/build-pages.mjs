@@ -23,6 +23,7 @@ const ICONS = {
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   pause: '<path d="M9 6v12M15 6v12"/>',
   play: '<path d="M8 5.5v13l11-6.5-11-6.5Z"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   chef: '<path d="M7 14v6h10v-6"/><path d="M7 14a4 4 0 1 1 1.5-7.7A4 4 0 0 1 15.5 6.3 4 4 0 1 1 17 14Z"/>',
   bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
   train: '<rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 11h12M9 20l-2 2M15 20l2 2M9 16v4M15 16v4"/>',
@@ -73,7 +74,8 @@ function header(active) {
     <button class="nav-btn" type="button" id="navBtn" aria-label="Open the menu" aria-controls="navd">${i("menu")}</button>
     <a class="logo" href="/"><b>Fieldfare</b><span>Stoke Newington</span></a>
     <nav class="links" aria-label="Main">${links}</nav>
-    <button class="cart-btn js-open-order" type="button" aria-label="Your order">${i("bag")}<span class="lbl">Your order</span><span class="bubble js-count" hidden>0</span></button>
+    <div class="head-tools"><button class="icon-btn" type="button" id="searchBtn" aria-label="Search the menu" aria-controls="searchd">${i("search")}</button>
+    <button class="cart-btn js-open-order" type="button" aria-label="Your order">${i("bag")}<span class="lbl">Your order</span><span class="bubble js-count" hidden>0</span></button></div>
   </div>
 </header>
 
@@ -83,6 +85,13 @@ function header(active) {
     <nav aria-label="Site"><a href="/"${active === "/" ? ' aria-current="page"' : ""}>Home</a>${links}</nav>
     <a class="btn btn-primary wide" href="/menu">Order for pickup ${i("arrow")}</a>
     <p class="fine">Church Street, Stoke Newington, London N16. Pickup only, pay when you collect.</p>
+  </div>
+</dialog>
+
+<dialog class="searchd" id="searchd" aria-label="Search the menu">
+  <div class="in searchd-in">
+    <div class="search-row">${i("search")}<label class="sr" for="q">Search the menu</label><input id="q" type="search" placeholder="Search dishes, e.g. eggs, jollof, latte" autocomplete="off" maxlength="40"><button class="x" type="button" data-close-search aria-label="Close search">${i("x")}</button></div>
+    <div class="search-res" id="searchRes" aria-live="polite"></div>
   </div>
 </dialog>
 `;
@@ -96,7 +105,7 @@ const footer = `
     <div class="fcol"><h4>Opening hours</h4><ul id="fHours"><li>Wednesday to Sunday, 8am to 3pm</li><li>Monday and Tuesday, closed</li></ul></div>
     <div class="fcol"><h4>Find us</h4><ul><li>Church Street, Stoke Newington</li><li>London N16</li><li>Pickup only, pay when you collect</li></ul></div>
   </div>
-  <div class="in fbot"><span>© 2026 Fieldfare · Church Street, Stoke Newington, London N16</span><span>A project by Peace Ejiga</span></div>
+  <div class="in fbot"><span>© 2026 Fieldfare · Church Street, Stoke Newington, London N16</span><span>Website by Peace Ejiga</span></div>
 </footer>
 
 <dialog class="dish" id="dish" aria-labelledby="dTitle">
@@ -198,15 +207,6 @@ pages["index.html"] = head({ title: "Fieldfare · Brunch in Stoke Newington", de
       </div>
     </div>
     <div class="sl-dots" id="slDots"><button type="button" aria-label="Show slide 1" aria-current="true"></button><button type="button" aria-label="Show slide 2"></button><button type="button" aria-label="Show slide 3"></button></div>
-  </section>
-
-  <!-- Moving ticker: atmosphere only, no opening times (those live in the top bar) -->
-  <section class="marquee" aria-label="At Fieldfare">
-    <div class="mq-track">
-${[0, 1].map((n) => `      <ul${n ? ' aria-hidden="true"' : ""}>
-        <li>${i("wheat")}Bread from down the road</li><li>${i("cup")}Coffee roasted in London</li><li>${i("chef")}Cooked to order</li><li>${i("leaf")}A menu that follows the seasons</li><li>${i("paw")}Dogs welcome at the counter</li>
-      </ul>`).join("\n")}
-    </div>
   </section>
 
   <!-- Menu sections -->
@@ -324,7 +324,11 @@ pages["section.html"] = head({ title: "Menu · Fieldfare", desc: "A menu from Fi
   </section>
   <section class="in sec" aria-labelledby="sCount">
     <div id="menuNotice"></div>
-    <div class="row-head"><h2 class="count-h" id="sCount">Dishes</h2><a class="link-arrow" href="/menu">All menus ${i("arrow")}</a></div>
+    <div class="facets">
+      <div class="facet"><label for="fDiet">Filter</label><select id="fDiet"><option value="all">All dishes</option><option value="Vegetarian">Vegetarian</option><option value="Vegan">Vegan</option><option value="Gluten-free">Gluten-free</option><option value="Spicy">Spicy</option></select></div>
+      <div class="facet"><label for="fSort">Sort by</label><select id="fSort"><option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="az">Alphabetically, A to Z</option></select></div>
+      <p class="facet-count" id="sCount" aria-live="polite">Dishes</p>
+    </div>
     <div class="pgrid" id="secGrid"><div class="skeleton tall"></div><div class="skeleton tall"></div><div class="skeleton tall"></div><div class="skeleton tall"></div></div>
     <p class="allergy">Allergies? Every dish lists its allergens, and you can add a note to your order. If you have a severe allergy, please talk to us at the counter before ordering.</p>
   </section>
@@ -449,6 +453,22 @@ ${ctaBand("Order ahead", "Your food will be ready at the counter when you arrive
 ${signup}
 </main>
 ` + footer + scripts(["home.js"]);
+
+pages["cart.html"] = head({ title: "Your order · Fieldfare", desc: "Your Fieldfare order. Choose a pickup time and pay when you collect.", path: "/cart" }) + header("") + `
+<main id="main">
+  <section class="phead slim">
+    <div class="in phead-in">
+      <div class="phead-tx">
+        <nav class="crumbs" aria-label="You are here"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Your order</span></nav>
+        <h1>Your order</h1>
+      </div>
+    </div>
+  </section>
+  <section class="in sec cart-sec" aria-label="Order summary">
+    <div class="cartp" id="cartPage"><div class="skeleton" style="min-height:160px"></div></div>
+  </section>
+</main>
+` + footer + scripts([]);
 
 pages["dish.html"] = head({ title: "Fieldfare · Brunch in Stoke Newington", desc: "A dish from Fieldfare, a small brunch kitchen on Church Street, Stoke Newington. Order online for pickup and pay when you collect.", path: "/menu" }) + header("/menu") + `
 <main class="in" id="main">

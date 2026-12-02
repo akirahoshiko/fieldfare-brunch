@@ -52,7 +52,7 @@
 
   /* ---------- menu sections ---------- */
   function tile(s) {
-    return '<a class="tile" href="/menu/' + s.id + '"><span class="tile-media"><img src="' + s.cover + '" alt="" loading="lazy" width="600" height="800"></span><span class="tile-tx"><b>' + esc(s.name) + ic("arrow") + "</b><small>" + s.items.length + " dishes · " + esc(s.when) + "</small></span></a>";
+    return '<a class="tile" href="/menu/' + s.id + '"><span class="tile-media"><img src="' + s.cover + '" alt="" loading="lazy" width="600" height="800"></span><span class="tile-tx"><b>' + esc(s.name) + ic("arrow") + "</b><small>" + s.items.length + " dishes · " + esc(s.when) + '</small></span><span class="tile-go" aria-hidden="true">' + ic("arrow") + "</span></a>";
   }
   // The Menu page: one large card per menu.
   function menuTiles(menu) {
@@ -69,9 +69,27 @@
     document.title = sec.name + " · Menu · Fieldfare";
     $("#sCrumb").textContent = sec.name; $("#sName").textContent = sec.name; $("#sWhen").textContent = sec.when; $("#sBlurb").textContent = sec.blurb;
     var im = $("#sImg"); im.src = sec.cover; im.alt = "";
-    $("#sCount").textContent = sec.items.length + " dishes";
-    $("#secGrid").innerHTML = sec.items.map(function (it) { return FF.card(it); }).join("");
-    $("#moreTiles").innerHTML = menu.filter(function (s) { return s !== sec; }).map(tile).join("");
+    // Filter and sort, like a shop's collection page.
+    function list() {
+      var diet = $("#fDiet") ? $("#fDiet").value : "all", sort = $("#fSort") ? $("#fSort").value : "featured";
+      var items = sec.items.filter(function (it) { return diet === "all" || it.tags.indexOf(diet) >= 0 || (diet === "Vegetarian" && it.tags.indexOf("Vegan") >= 0); }).slice();
+      if (sort === "low") items.sort(function (a, b) { return a.price - b.price; });
+      if (sort === "high") items.sort(function (a, b) { return b.price - a.price; });
+      if (sort === "az") items.sort(function (a, b) { return a.name.localeCompare(b.name); });
+      $("#sCount").textContent = items.length + (items.length === 1 ? " dish" : " dishes");
+      $("#secGrid").innerHTML = items.length ? items.map(function (it) { return FF.card(it); }).join("") : '<p class="nomatch">No ' + esc(diet.toLowerCase()) + ' dishes on this menu today. <button type="button" class="link-btn" id="clearFilter">Show all dishes</button></p>';
+      FF.reveal();
+    }
+    if ($("#fDiet")) {
+      $("#fDiet").addEventListener("change", list);
+      $("#fSort").addEventListener("change", list);
+      $("#secGrid").addEventListener("click", function (e) { if (e.target.id === "clearFilter") { $("#fDiet").value = "all"; list(); } });
+    }
+    list();
+    // The next four menus after this one, wrapping round, so each page suggests different ones.
+    var at = menu.indexOf(sec), next = [];
+    for (var k = 1; k < menu.length && next.length < 4; k++) next.push(menu[(at + k) % menu.length]);
+    $("#moreTiles").innerHTML = next.map(tile).join("");
   }
 
   /* ---------- featured dish with its options right on the page ---------- */

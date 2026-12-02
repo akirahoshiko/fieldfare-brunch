@@ -44,3 +44,24 @@ All photos are from Unsplash and used under the [Unsplash License](https://unspl
 | frenchtoast.jpg | [unsplash.com/photos/zcUgjyqEwe8](https://unsplash.com/photos/zcUgjyqEwe8) | Joseph Gonzalez |
 | frenchtoast2.jpg | [unsplash.com/photos/yUQmFofH-Aw](https://unsplash.com/photos/yUQmFofH-Aw) | gabbiistudios |
 | sandwich.jpg | [unsplash.com/photos/NaKjzmlAEjU](https://unsplash.com/photos/NaKjzmlAEjU) | Seb Reivers |
+| jollof.jpg | [unsplash.com/photos/woC24wGXsQ8](https://unsplash.com/photos/woC24wGXsQ8) | Keesha's Kitchen |
+| akara.jpg | [unsplash.com/photos/TLjdMnEuZ5A](https://unsplash.com/photos/TLjdMnEuZ5A) | Samuel Agyeman-Duah |
+| suya.jpg | [unsplash.com/photos/YLXxcKEGF5k](https://unsplash.com/photos/YLXxcKEGF5k) | Ben Iwara |
+| dodo.jpg | [unsplash.com/photos/izIiiDEuJwI](https://unsplash.com/photos/izIiiDEuJwI) | Spencer Davis |
+| puffpuff.jpg | [unsplash.com/photos/KM9s3CNUguc](https://unsplash.com/photos/KM9s3CNUguc) | Keesha's Kitchen |
+| rancheros.jpg | [unsplash.com/photos/mkOpQDcFrx0](https://unsplash.com/photos/mkOpQDcFrx0) | Paul Hanaoka |
+| burrito.jpg | [unsplash.com/photos/_Kmkc76IbJM](https://unsplash.com/photos/_Kmkc76IbJM) | Bret Kavanaugh |
+| chilaquiles.jpg | [unsplash.com/photos/JUveD1HHrZo](https://unsplash.com/photos/JUveD1HHrZo) | Bret Kavanaugh |
+| tacos.jpg | [unsplash.com/photos/eNEBcy6ZIAY](https://unsplash.com/photos/eNEBcy6ZIAY) | Madeline Liu |
+| churros.jpg | [unsplash.com/photos/9dFHZATH2ns](https://unsplash.com/photos/9dFHZATH2ns) | tommao wang |
+| katsu.jpg | [unsplash.com/photos/RdDWM2gRtjY](https://unsplash.com/photos/RdDWM2gRtjY) | Moises Guillen |
+| bibimbap.jpg | [unsplash.com/photos/q-M8nQqBJvU](https://unsplash.com/photos/q-M8nQqBJvU) | Maria Klichik |
+| banhmi.jpg | [unsplash.com/photos/smv9xho-dnE](https://unsplash.com/photos/smv9xho-dnE) | Maria Klichik |
+| kimchirice.jpg | [unsplash.com/photos/1C_RSVhy32Y](https://unsplash.com/photos/1C_RSVhy32Y) | Emanuel Ekström |
+| stickyrice.jpg | [unsplash.com/photos/joy1qAjz05A](https://unsplash.com/photos/joy1qAjz05A) | Michala Li |
+| zobo.jpg | [unsplash.com/photos/kOoMCheZesE](https://unsplash.com/photos/kOoMCheZesE) | Eiliv Aceron |
+| lassi.jpg | [unsplash.com/photos/KlVIYmGVRQ8](https://unsplash.com/photos/KlVIYmGVRQ8) | Julia Zyablova |
+| horchata.jpg | [unsplash.com/photos/PhQ_QKz_87M](https://unsplash.com/photos/PhQ_QKz_87M) | Miguel Lara |
+| wa-cover.jpg | [unsplash.com/photos/U9KvS-fLDwo](https://unsplash.com/photos/U9KvS-fLDwo) | Emmanuel M |
+| mx-cover.jpg | [unsplash.com/photos/w9LdceJSEu8](https://unsplash.com/photos/w9LdceJSEu8) | Hybrid Storytellers |
+| as-cover.jpg | [unsplash.com/photos/kCkv2HTm3Y8](https://unsplash.com/photos/kCkv2HTm3Y8) | Cecelia Chang |

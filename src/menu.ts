@@ -22,6 +22,10 @@ export const OPTIONS: Record<string, OptionGroup> = {
     { id: "plain", label: "As it comes", price: 0 }, { id: "warm", label: "Warmed up", price: 0 }] },
   size: { id: "size", legend: "Choose a size", type: "one", choices: [
     { id: "regular", label: "Regular", price: 0 }, { id: "large", label: "Large", price: 120 }] },
+  spice: { id: "spice", legend: "How spicy?", type: "one", choices: [
+    { id: "mild", label: "Mild", price: 0 }, { id: "medium", label: "Medium", price: 0 }, { id: "hot", label: "Hot", price: 0 }] },
+  protein: { id: "protein", legend: "Choose your filling", type: "one", choices: [
+    { id: "tofu", label: "Tofu", price: 0 }, { id: "chicken", label: "Chicken", price: 0 }, { id: "beef", label: "Beef", price: 150 }] },
 };
 
 export const MENU: MenuSection[] = [
@@ -36,6 +40,27 @@ export const MENU: MenuSection[] = [
     { id: "garlic-mushrooms", name: "Garlic mushrooms on toast", price: 1050, img: "/img/mushrooms.jpg", desc: "Chestnut mushrooms, garlic butter, thyme and a soft herb dip.", tags: ["Vegetarian"], flag: "New", allergens: "milk, gluten", options: ["bread", "extras"] },
     { id: "french-toast", name: "Brioche French toast", price: 1100, img: "/img/frenchtoast2.jpg", desc: "Thick-cut brioche, caramelised banana, maple syrup and sea salt.", tags: ["Vegetarian"], flag: "New", allergens: "eggs, milk, gluten", options: ["extras"] },
     { id: "granola", name: "Granola bowl", price: 850, img: "/img/granola.jpg", desc: "Our own granola with Greek yoghurt, blackberries and honey.", tags: ["Vegetarian"], allergens: "milk, nuts, oats", options: [] },
+  ] },
+  { id: "west-african", name: "West African", when: "Served all day", cover: "/img/wa-cover.jpg", blurb: "Jollof rice, plantain, akara and suya, with the spice level up to you.", items: [
+    { id: "jollof-rice", name: "Jollof rice and chicken", price: 1350, img: "/img/jollof.jpg", desc: "Smoky tomato jollof rice with grilled chicken and pepper skewers.", tags: [], flag: "New", allergens: "none of the 14 main allergens", options: ["spice"] },
+    { id: "akara", name: "Akara and pepper sauce", price: 850, img: "/img/akara.jpg", desc: "Crispy black-eyed bean fritters with a scotch bonnet pepper sauce.", tags: ["Vegan", "Spicy"], allergens: "none of the 14 main allergens", options: ["spice"] },
+    { id: "suya", name: "Suya plate", price: 1400, img: "/img/suya.jpg", desc: "Grilled beef skewers in peanut spice, with sliced onion, tomato and extra yaji.", tags: ["Spicy"], allergens: "peanuts", options: ["spice"] },
+    { id: "dodo", name: "Dodo", price: 600, img: "/img/dodo.jpg", desc: "Sweet fried ripe plantain with a fresh pepper and tomato salsa.", tags: ["Vegan", "Gluten-free"], allergens: "none of the 14 main allergens", options: ["spice"] },
+    { id: "puff-puff", name: "Puff-puff", price: 550, img: "/img/puffpuff.jpg", desc: "Six warm fried dough balls, dusted with sugar.", tags: ["Vegetarian"], allergens: "gluten", options: [] },
+  ] },
+  { id: "mexican", name: "Mexican", when: "Served until 2:30pm", cover: "/img/mx-cover.jpg", blurb: "Eggs, tortillas and fresh salsa for a bigger brunch.", items: [
+    { id: "huevos-rancheros", name: "Huevos rancheros", price: 1250, img: "/img/rancheros.jpg", desc: "Fried eggs with ranchero salsa, black beans, rice and fresh herbs.", tags: ["Vegetarian", "Spicy"], allergens: "eggs, milk", options: ["spice", "extras"] },
+    { id: "breakfast-burrito", name: "Breakfast burrito", price: 1250, img: "/img/burrito.jpg", desc: "Scrambled eggs, chorizo, potato, cheese and salsa in a flour tortilla.", tags: ["Spicy"], allergens: "eggs, milk, gluten", options: ["spice"] },
+    { id: "chilaquiles", name: "Chilaquiles", price: 1150, img: "/img/chilaquiles.jpg", desc: "Tortilla chips in salsa verde with a fried egg, crema and avocado.", tags: ["Vegetarian"], allergens: "eggs, milk", options: ["spice", "extras"] },
+    { id: "breakfast-tacos", name: "Breakfast tacos", price: 1100, img: "/img/tacos.jpg", desc: "Three soft corn tacos with scrambled egg, avocado, pico de gallo and lime.", tags: ["Vegetarian", "Gluten-free"], allergens: "eggs", options: ["spice"] },
+    { id: "churros", name: "Churros and chocolate", price: 600, img: "/img/churros.jpg", desc: "Cinnamon sugar churros with a pot of warm chocolate for dipping.", tags: ["Vegetarian"], allergens: "gluten, milk, eggs", options: [] },
+  ] },
+  { id: "asian", name: "Asian", when: "Served all day", cover: "/img/as-cover.jpg", blurb: "Bowls and sandwiches from Japan, Korea, Vietnam and Thailand.", items: [
+    { id: "katsu-sando", name: "Katsu sando", price: 1250, img: "/img/katsu.jpg", desc: "Panko chicken cutlet, shredded cabbage and tonkatsu sauce in soft milk bread.", tags: [], allergens: "gluten, eggs, milk, soya", options: [] },
+    { id: "bibimbap", name: "Bibimbap", price: 1300, img: "/img/bibimbap.jpg", desc: "Rice with seasoned vegetables, tofu, a fried egg and gochujang. Swap the tofu for chicken or beef.", tags: ["Vegetarian", "Spicy"], allergens: "eggs, soya, sesame", options: ["protein"] },
+    { id: "banh-mi", name: "Banh mi", price: 1150, img: "/img/banhmi.jpg", desc: "Lemongrass chicken in a crusty baguette with pickled carrot, cucumber, coriander and chilli.", tags: [], allergens: "gluten, soya", options: ["spice"] },
+    { id: "kimchi-fried-rice", name: "Kimchi fried rice", price: 1150, img: "/img/kimchirice.jpg", desc: "Kimchi fried rice with spring onion, sesame and a fried egg.", tags: ["Vegetarian", "Spicy"], allergens: "eggs, soya, sesame", options: [] },
+    { id: "mango-sticky-rice", name: "Mango sticky rice", price: 650, img: "/img/stickyrice.jpg", desc: "Sweet coconut sticky rice with fresh mango.", tags: ["Vegan", "Gluten-free"], allergens: "none of the 14 main allergens", options: [] },
   ] },
   { id: "sides", name: "Sides", when: "Add to any dish", cover: "/img/halloumi.jpg", blurb: "Make it a bigger morning. Order them with a dish or on their own.", items: [
     { id: "bacon", name: "Streaky bacon", price: 350, img: "/img/bacon.jpg", desc: "Two rashers of dry-cured bacon, cooked crisp.", tags: [], allergens: "none of the 14 main allergens", options: [] },
@@ -55,10 +80,13 @@ export const MENU: MenuSection[] = [
     { id: "iced-latte", name: "Iced latte", price: 400, img: "/img/iced2.jpg", desc: "A double shot poured over ice and cold milk.", tags: [], allergens: "milk (unless you choose oat or soy)", options: ["milk", "coffee"] },
     { id: "cold-brew", name: "Cold brew", price: 380, img: "/img/iced.jpg", desc: "Steeped for 18 hours and served over ice.", tags: ["Vegan"], allergens: "none of the 14 main allergens", options: ["milk"] },
   ] },
-  { id: "drinks", name: "Other drinks", when: "Juice, tea and more", cover: "/img/terrace.jpg", blurb: "Fresh orange juice, matcha, smoothies and a proper chai.", items: [
+  { id: "drinks", name: "Other drinks", when: "Juice, tea and more", cover: "/img/terrace.jpg", blurb: "Fresh juice, matcha, chai, smoothies, zobo, mango lassi and horchata.", items: [
     { id: "orange-juice", name: "Fresh orange juice", price: 400, img: "/img/oj.jpg", desc: "Squeezed fresh every morning.", tags: ["Vegan", "Gluten-free"], allergens: "none of the 14 main allergens", options: ["size"] },
     { id: "matcha", name: "Matcha latte", price: 420, img: "/img/matcha.jpg", desc: "Stone-ground matcha, served hot or iced.", tags: ["Vegetarian"], allergens: "milk (unless you choose oat or soy)", options: ["milk"] },
     { id: "smoothie", name: "Berry smoothie", price: 550, img: "/img/smoothie.jpg", desc: "Blackberry, banana and oat milk, topped with mint.", tags: ["Vegan"], allergens: "oats", options: ["size"] },
+    { id: "zobo", name: "Zobo", price: 400, img: "/img/zobo.jpg", desc: "Chilled hibiscus with ginger and pineapple, served over ice.", tags: ["Vegan", "Gluten-free"], allergens: "none of the 14 main allergens", options: ["size"] },
+    { id: "mango-lassi", name: "Mango lassi", price: 450, img: "/img/lassi.jpg", desc: "Mango blended with yoghurt and a pinch of cardamom.", tags: ["Vegetarian", "Gluten-free"], allergens: "milk", options: ["size"] },
+    { id: "horchata", name: "Horchata", price: 450, img: "/img/horchata.jpg", desc: "Rice and cinnamon drink, served cold over ice.", tags: ["Vegan"], allergens: "none of the 14 main allergens", options: ["size"] },
     { id: "chai", name: "Masala chai", price: 380, img: "/img/chai.jpg", desc: "Whole spices simmered with the milk of your choice.", tags: ["Vegetarian"], allergens: "milk (unless you choose oat or soy)", options: ["milk"] },
   ] },
 ];

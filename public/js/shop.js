@@ -168,7 +168,7 @@
           return '<li><a href="/menu/' + it.id + '" tabindex="-1" aria-hidden="true"><img src="' + it.img + '" alt=""></a><div><a class="ln" href="/menu/' + it.id + '">' + esc(it.name) + "</a><small>" + esc(l.labels.join(", ") || "As it comes") + " · " + gbp(l.unit) + '</small><div class="lq"><div class="qty sm"><button type="button" data-dec="' + i + '" aria-label="One less ' + esc(it.name) + '">−</button><output>' + l.qty + '</output><button type="button" data-inc="' + i + '" aria-label="One more ' + esc(it.name) + '"' + (l.qty >= 10 ? " disabled" : "") + '>+</button></div><button class="rm" type="button" data-rm="' + i + '">Remove</button></div></div><span class="price">' + gbp(l.unit * l.qty) + "</span></li>";
         }).join("") + "</ul>" : '<div class="empty">' + ic("bag") + "<b>Your order is empty</b><span>Add something from the menu to get started.</span></div>") +
         '<div class="pfoot"><div class="tot"><span>Total to pay at pickup</span><b>' + gbp(total()) + '</b></div><p class="fine">Nothing is charged online. Pay by card or cash when you collect.</p>' +
-        (n ? '<button class="btn btn-primary wide" type="button" data-go="details">Continue to checkout ' + ic("arrow") + "</button>" : '<button class="btn btn-dark wide" type="button" data-browse>Browse the menu</button>') + "</div>";
+        (n ? '<button class="btn btn-primary wide" type="button" data-go="details">Continue to checkout ' + ic("arrow") + '</button><a class="view-cart" href="/cart">View cart</a>' : '<button class="btn btn-dark wide" type="button" data-browse>Browse the menu</button>') + "</div>";
       return;
     }
     var slotHtml;
@@ -308,6 +308,55 @@
   };
   document.documentElement.classList.toggle("motion", !calm);
   FF.reveal();
+
+  /* ---------- search: dishes appear as you type ---------- */
+  var sd = $("#searchd");
+  if (sd) {
+    var q = $("#q"), res = $("#searchRes");
+    var showResults = function () {
+      var term = q.value.trim().toLowerCase();
+      if (!FF.DATA) { res.innerHTML = '<p class="fine">Loading the menu…</p>'; return; }
+      if (!term) {
+        res.innerHTML = '<p class="search-hint">Popular: ' + ["Turkish eggs", "Jollof rice", "Breakfast burrito", "Bibimbap", "Flat white"].map(function (t) { return '<button type="button" class="search-chip" data-q="' + esc(t) + '">' + esc(t) + "</button>"; }).join("") + "</p>";
+        return;
+      }
+      var hits = Object.keys(FF.ITEMS).map(function (k) { return FF.ITEMS[k]; }).filter(function (it) {
+        return (it.name + " " + it.desc + " " + it.tags.join(" ") + " " + FF.SECTION_OF[it.id].name).toLowerCase().indexOf(term) >= 0;
+      }).slice(0, 8);
+      res.innerHTML = hits.length ? '<p class="search-count">' + hits.length + (hits.length === 1 ? " dish" : " dishes") + '</p><ul class="search-list">' + hits.map(function (it) {
+        return '<li><a href="/menu/' + it.id + '"><img src="' + it.img + '" alt="" loading="lazy"><span><b>' + esc(it.name) + "</b><small>" + esc(FF.SECTION_OF[it.id].name) + (FF.SOLD[it.id] ? " · Sold out today" : "") + '</small></span><span class="price">' + gbp(it.price) + "</span></a></li>";
+      }).join("") + "</ul>" : '<p class="search-empty">No dishes match "' + esc(q.value.trim()) + '". Try eggs, rice, coffee or vegan.</p>';
+    };
+    $("#searchBtn").addEventListener("click", function () { openD(sd); q.value = ""; showResults(); q.focus(); });
+    q.addEventListener("input", showResults);
+    sd.addEventListener("click", function (e) {
+      if (e.target === sd || e.target.closest("[data-close-search]")) { shut(sd); return; }
+      var chip = e.target.closest("[data-q]"); if (chip) { q.value = chip.dataset.q; showResults(); q.focus(); }
+    });
+  }
+
+  /* ---------- cart page (/cart) ---------- */
+  var cartPage = $("#cartPage");
+  function drawCartPage() {
+    if (!cartPage || !FF.DATA) return;
+    var n = count();
+    if (!n) { cartPage.innerHTML = '<div class="empty">' + ic("bag") + '<b>Your order is empty</b><span>Add something from the menu to get started.</span><a class="btn btn-primary" href="/menu">Browse the menu</a></div>'; return; }
+    cartPage.innerHTML = '<div class="cartp-lines"><div class="cartp-head"><span>Dish</span><span>Quantity</span><span>Total</span></div>' + order.map(function (l, i) {
+      var it = FF.ITEMS[l.id];
+      return '<div class="cartp-row"><a class="cartp-dish" href="/menu/' + it.id + '"><img src="' + it.img + '" alt=""><span><b>' + esc(it.name) + "</b><small>" + esc(l.labels.join(", ") || "As it comes") + " · " + gbp(l.unit) + '</small></span></a><div class="lq"><div class="qty sm"><button type="button" data-cdec="' + i + '" aria-label="One less ' + esc(it.name) + '">−</button><output>' + l.qty + '</output><button type="button" data-cinc="' + i + '" aria-label="One more ' + esc(it.name) + '"' + (l.qty >= 10 ? " disabled" : "") + '>+</button></div><button class="rm" type="button" data-crm="' + i + '">Remove</button></div><span class="price">' + gbp(l.unit * l.qty) + "</span></div>";
+    }).join("") + '</div><aside class="cartp-sum"><div class="tot"><span>Total to pay at pickup</span><b>' + gbp(total()) + '</b></div><p class="fine">Nothing is charged online. Pay by card or cash when you collect.</p><button class="btn btn-primary wide" type="button" data-checkout>Check out ' + ic("arrow") + '</button><a class="link-arrow" href="/menu">Keep browsing ' + ic("arrow") + "</a></aside>";
+  }
+  FF.ready(drawCartPage);
+  if (cartPage) cartPage.addEventListener("click", function (e) {
+    var t = e.target.closest("button"); if (!t || t.disabled) return;
+    if (t.dataset.cinc !== undefined) { var a = order[+t.dataset.cinc]; a.qty = Math.min(10, a.qty + 1); }
+    else if (t.dataset.cdec !== undefined) { var b = order[+t.dataset.cdec]; if (b.qty > 1) b.qty--; else order.splice(+t.dataset.cdec, 1); }
+    else if (t.dataset.crm !== undefined) order.splice(+t.dataset.crm, 1);
+    else if (t.hasAttribute("data-checkout")) { FF.openPanel(); step = "details"; loadSlots(); pn.scrollTop = 0; return; }
+    else return;
+    save(); bar(); drawCartPage();
+  });
+  if (panel) panel.addEventListener("close", drawCartPage);
 
   /* ---------- phone menu ---------- */
   var navd = $("#navd");
