@@ -5,12 +5,12 @@
   var id = decodeURIComponent((location.pathname.split("/")[2] || "")).toLowerCase();
 
   function missing() {
-    $("#pdpMain").innerHTML = '<div class="missing"><h1>We couldn\'t find that dish</h1><p class="lead">It may have left the menu. Everything we\'re cooking today is on the menu page.</p><a class="btn btn-dark" href="/#menu">See the menu</a></div>';
+    $("#main").innerHTML = '<div class="missing"><h1>We couldn\'t find that dish</h1><p class="lead">It may have left the menu. Everything we\'re cooking today is on the menu page.</p><a class="btn btn-dark" href="/menu">See the menu</a></div>';
   }
   FF.fail(function () {
     $("#pName").textContent = "We couldn't load this dish";
     $("#pBuy").innerHTML = '<div class="notice err">' + ic("alert") + '<span>Please check your connection and <a href="" style="text-decoration:underline">try again</a>.</span></div>';
-    $("#pPickupSub").textContent = "Opening hours are on the home page.";
+    $("#pPickupSub").textContent = "Opening hours are on our Visit page.";
   });
 
   FF.ready(function (d) {
@@ -18,7 +18,7 @@
     if (!it) { missing(); return; }
     var sec = FF.SECTION_OF[id];
     document.title = it.name + " · Fieldfare";
-    $("#crSec").textContent = sec.name; $("#crSec").href = "/#sec-" + sec.id;
+    $("#crSec").textContent = sec.name; $("#crSec").href = "/menu#sec-" + sec.id;
     $("#crName").textContent = it.name;
     var im = $("#pImg"); im.src = it.img; im.alt = it.name;
     $("#pTags").innerHTML = FF.tagHtml(it.tags, it.flag);

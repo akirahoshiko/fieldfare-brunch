@@ -36,6 +36,8 @@
         FF.SOLD = {}; d.soldOut.forEach(function (id) { FF.SOLD[id] = true; });
         FF.DATA = d;
         announce(d.status);
+        var fh = $("#fHours");
+        if (fh) fh.innerHTML = d.status.hours.map(function (x) { return "<li>" + esc(x.day) + ", " + esc(x.hours === "Closed" ? "closed" : x.hours) + "</li>"; }).join("");
         // Drop anything from a saved order that has since sold out or left the menu.
         var before = order.length;
         order = order.filter(function (l) { return FF.ITEMS[l.id] && !FF.SOLD[l.id]; });
@@ -263,7 +265,7 @@
       if (e.target === panel) { if (step === "details") saveInfo(); shut(panel); return; }
       var t = e.target.closest("button"); if (!t || t.disabled) return;
       if (t.hasAttribute("data-close")) { if (step === "details") saveInfo(); shut(panel); return; }
-      if (t.hasAttribute("data-browse")) { shut(panel); if (document.getElementById("menu")) document.getElementById("menu").scrollIntoView({ behavior: "smooth" }); else location.href = "/#menu"; return; }
+      if (t.hasAttribute("data-browse")) { shut(panel); if (document.getElementById("menu")) document.getElementById("menu").scrollIntoView({ behavior: "smooth" }); else location.href = "/menu"; return; }
       if (t.dataset.rm !== undefined) { order.splice(+t.dataset.rm, 1); added = ""; save(); draw(); bar(); return; }
       if (t.dataset.inc !== undefined) { var a = order[+t.dataset.inc]; a.qty = Math.min(10, a.qty + 1); added = ""; save(); draw(); bar(); return; }
       if (t.dataset.dec !== undefined) { var b = order[+t.dataset.dec]; if (b.qty > 1) b.qty--; else order.splice(+t.dataset.dec, 1); added = ""; save(); draw(); bar(); return; }
@@ -287,6 +289,13 @@
       .then(function (d) { if (d.ok) { msg.textContent = "Thanks, you're on the list."; $("#nlEmail").value = ""; } else msg.textContent = d.error || "That didn't work. Please try again."; })
       .catch(function () { msg.textContent = "No connection. Please try again."; });
   });
+
+  /* ---------- phone menu ---------- */
+  var navd = $("#navd");
+  if (navd) {
+    $("#navBtn").addEventListener("click", function () { openD(navd); });
+    navd.addEventListener("click", function (e) { if (e.target === navd || e.target.closest("[data-close-nav]")) shut(navd); });
+  }
 
   bar(); load();
 })();

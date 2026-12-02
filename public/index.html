@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fieldfare">
 <meta property="og:title" content="Fieldfare · Brunch in Stoke Newington">
-<meta property="og:description" content="A small brunch kitchen on Church Street. Order online for pickup and pay when you collect.">
+<meta property="og:description" content="Fieldfare is a small brunch kitchen on Church Street, Stoke Newington. Order online for pickup and pay when you collect.">
 <meta property="og:url" content="https://fieldfare-brunch.peaceomachunyiejiga.workers.dev/">
 <meta property="og:image" content="https://fieldfare-brunch.peaceomachunyiejiga.workers.dev/og.png">
 <meta property="og:image:width" content="1200">
@@ -36,32 +36,78 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></symbol>
   <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></symbol>
   <symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 13c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4Zm0 0c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4Zm0-4c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4Zm0 0c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4Zm0 8c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4Zm0 0c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></symbol>
+  <symbol id="i-chef" viewBox="0 0 24 24"><path d="M7 14v6h10v-6"/><path d="M7 14a4 4 0 1 1 1.5-7.7A4 4 0 0 1 15.5 6.3 4 4 0 1 1 17 14Z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 11h12M9 20l-2 2M15 20l2 2M9 16v4M15 16v4"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="7" cy="10" r="1.8"/><circle cx="17" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><path d="M12 12c-3 0-5 3.5-5 5.5S9 20 12 20s5-.5 5-2.5S15 12 12 12Z"/></symbol>
 </svg>
-
+<a class="skip" href="#main">Skip to content</a>
 <div class="announce"><p class="in" id="annText">Pickup only on Church Street, N16 · Pay when you collect</p></div>
 
 <header class="site-head">
   <div class="in">
+    <button class="nav-btn" type="button" id="navBtn" aria-label="Open the menu" aria-controls="navd"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <a class="logo" href="/"><b>Fieldfare</b><span>Stoke Newington</span></a>
-    <nav class="links" aria-label="Main"><a href="/#menu">Menu</a><a href="/#favourite">House favourite</a><a href="/#order">Order ahead</a><a href="/#about">About us</a><a href="/#visit">Visit us</a></nav>
+    <nav class="links" aria-label="Main"><a href="/menu">Menu</a><a href="/pickup">Order ahead</a><a href="/about">About</a><a href="/visit">Visit</a></nav>
     <button class="cart-btn js-open-order" type="button" aria-label="Your order"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg><span class="lbl">Your order</span><span class="bubble js-count" hidden>0</span></button>
   </div>
 </header>
 
-<main id="top">
-  <!-- Image banner -->
-  <section class="banner">
-    <img src="/img/room.jpg" alt="Inside Fieldfare on a weekday morning" fetchpriority="high">
-    <div class="in banner-in">
-      <div class="banner-box">
-        <span class="where">Brunch on Church Street, N16</span>
-        <h1>Good food for slow mornings, <em>ready when you are.</em></h1>
-        <p>Eggs, fresh bakes and proper coffee, cooked to order. Order online for pickup and pay when you collect.</p>
-        <div class="hrow"><a class="btn btn-primary" href="#menu">Order for pickup <svg class="i"><use href="#i-arrow"/></svg></a><a class="btn btn-light" href="#favourite">House favourite</a></div>
-        <div class="status" id="heroStatus" aria-live="polite"><span>Checking today's hours…</span></div>
+<dialog class="navd" id="navd" aria-label="Site menu">
+  <div class="navd-in">
+    <div class="navd-top"><a class="logo" href="/"><b>Fieldfare</b></a><button class="x" type="button" data-close-nav aria-label="Close the menu"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <nav aria-label="Site"><a href="/" aria-current="page">Home</a><a href="/menu">Menu</a><a href="/pickup">Order ahead</a><a href="/about">About</a><a href="/visit">Visit</a></nav>
+    <a class="btn btn-primary wide" href="/menu">Order for pickup <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <p class="fine">Church Street, Stoke Newington, London N16. Pickup only, pay when you collect.</p>
+  </div>
+</dialog>
+
+<main id="main">
+  <!-- Slideshow -->
+  <section class="slides" id="slides" aria-roledescription="carousel" aria-label="Fieldfare highlights">
+    <div class="slides-track" id="slTrack">
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+        <img src="/img/room.jpg" alt="Inside Fieldfare on a weekday morning" fetchpriority="high">
+        <div class="in slide-in"><div class="banner-box">
+          <span class="where">Brunch on Church Street, N16</span>
+          <h1>Good food for slow mornings, <em>ready when you are.</em></h1>
+          <p>Eggs, fresh bakes and proper coffee, cooked to order. Order online for pickup and pay when you collect.</p>
+          <div class="hrow"><a class="btn btn-primary" href="/menu">Order for pickup <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-light" href="/pickup">How pickup works</a></div>
+        </div></div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+        <img src="/img/frenchtoast.jpg" alt="Brioche French toast with banana and blueberries" loading="lazy">
+        <div class="in slide-in"><div class="banner-box">
+          <span class="where">New on the menu</span>
+          <h2 class="h1">Brioche French toast, <em>banana and sea salt.</em></h2>
+          <p>Thick-cut brioche, caramelised banana and maple syrup. On the menu every day until 2:30pm.</p>
+          <div class="hrow"><a class="btn btn-primary" href="/menu/french-toast">Order it <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-light" href="/menu">See the menu</a></div>
+        </div></div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+        <img src="/img/bread.jpg" alt="A table of brunch plates seen from above" loading="lazy">
+        <div class="in slide-in"><div class="banner-box">
+          <span class="where">Order ahead</span>
+          <h2 class="h1">Skip the queue, <em>not breakfast.</em></h2>
+          <p>Pick any 15-minute pickup time, watch your order page, and walk straight in when it's ready.</p>
+          <div class="hrow"><a class="btn btn-primary" href="/pickup">Choose a pickup time <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="in slides-bar">
+      <div class="status" id="heroStatus" aria-live="polite"><span>Checking today's hours…</span></div>
+      <div class="slides-ctl">
+        <button type="button" class="sl-btn" id="slPause" aria-label="Pause the slideshow"><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg></button>
+        <button type="button" class="sl-btn" id="slPrev" aria-label="Previous slide"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <div class="sl-dots" id="slDots"><button type="button" aria-label="Show slide 1" aria-current="true"></button><button type="button" aria-label="Show slide 2"></button><button type="button" aria-label="Show slide 3"></button></div>
+        <button type="button" class="sl-btn" id="slNext" aria-label="Next slide"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </div>
     </div>
   </section>
@@ -69,20 +115,20 @@
   <!-- Icons with text, live where it can be -->
   <section class="strip" aria-label="Good to know">
     <ul class="in">
-      <li><svg class="i"><use href="#i-clock"/></svg><span><b id="sWait">Ready in about 15 minutes</b><small id="sWaitSub">Cooked to order, or pick a later time</small></span></li>
-      <li><svg class="i"><use href="#i-bag"/></svg><span><b id="sSlot">Finding the next pickup…</b><small>Any 15-minute time that's still open</small></span></li>
-      <li><svg class="i"><use href="#i-coin"/></svg><span><b>Pay when you collect</b><small>Card or cash. Nothing is charged online</small></span></li>
-      <li><svg class="i"><use href="#i-leaf"/></svg><span><b>Vegan and gluten-free</b><small>Marked on every dish</small></span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span><b id="sWait">Ready in about 15 minutes</b><small id="sWaitSub">Cooked to order, or pick a later time</small></span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg><span><b id="sSlot">Finding the next pickup…</b><small>Any 15-minute time that's still open</small></span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg><span><b>Pay when you collect</b><small>Card or cash. Nothing is charged online</small></span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-leaf"/></svg><span><b>Vegan and gluten-free</b><small>Marked on every dish</small></span></li>
     </ul>
   </section>
 
-  <!-- Collection list: the menu sections -->
+  <!-- Menu sections -->
   <section class="in sec tiles-sec" aria-labelledby="tilesTitle">
-    <div class="row-head"><h2 id="tilesTitle">Browse the menu</h2><a class="link-arrow" href="#menu">See every dish <svg class="i"><use href="#i-arrow"/></svg></a></div>
+    <div class="row-head"><h2 id="tilesTitle">Browse the menu</h2><a class="link-arrow" href="/menu">See the full menu <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     <div class="tiles" id="tiles"></div>
   </section>
 
-  <!-- Featured product -->
+  <!-- Featured dish -->
   <section class="feat-sec" id="favourite" aria-labelledby="fName">
     <div class="in feat" id="feat">
       <figure class="feat-media"><img id="fImg" src="/img/shak1.jpg" alt="Turkish eggs" loading="lazy" width="900" height="1000"></figure>
@@ -94,103 +140,51 @@
         <p class="lead" id="fDesc"></p>
         <div id="fBuy" class="buy"><div class="skeleton" style="min-height:120px"></div></div>
         <p class="allergen" id="fAll"></p>
-        <a class="link-arrow" id="fMore" href="/menu/turkish-eggs">See full details <svg class="i"><use href="#i-arrow"/></svg></a>
+        <a class="link-arrow" id="fMore" href="/menu/turkish-eggs">See full details <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </section>
 
-  <!-- Image with text: order ahead -->
-  <section class="in sec iwt" id="order" aria-labelledby="orderTitle">
-    <figure class="iwt-media"><img src="/img/barista.jpg" alt="A barista pouring milk into a flat white" loading="lazy" width="900" height="1000"></figure>
+  <!-- Order ahead preview -->
+  <section class="in sec iwt" aria-labelledby="orderTitle">
+    <figure class="iwt-media"><img src="/img/barista.jpg" alt="A barista making coffee at the counter" loading="lazy" width="900" height="1000"></figure>
     <div class="iwt-tx">
       <span class="eyebrow">Ordering ahead</span>
-      <h2 id="orderTitle">Skip the queue, <em>not breakfast.</em></h2>
+      <h2 id="orderTitle">Your brunch, <em>at the time you choose.</em></h2>
       <p>Choose your food, pick a time, and your order page shows when it's ready. Pay at the counter when you collect.</p>
-      <ol class="mini-steps"><li><span>1</span>Choose your food</li><li><span>2</span>Pick a time</li><li><span>3</span>Collect and pay</li></ol>
+      
       <div class="slot-card">
         <h3>When would you like it?</h3>
         <div class="qslots" id="bandSlots" role="group" aria-label="Pickup time"><p class="fine">Finding pickup times…</p></div>
         <p class="fine" id="bandNote">You can change this at checkout.</p>
       </div>
+      <a class="link-arrow" href="/pickup">How pickup works <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </section>
 
-  <!-- The full menu, like a collection page -->
-  <section class="in sec menu-sec" id="menu" aria-labelledby="menuTitle">
-    <div class="row-head"><div><h2 id="menuTitle">The full menu</h2><p>Tap a dish to see everything about it, or add it straight to your order.</p></div></div>
-    <div id="menuNotice"></div>
-    <div class="toolbar">
-      <nav class="jumps" id="jump" aria-label="Menu sections"></nav>
-      <div class="filters" role="group" aria-label="Show only">
-        <button type="button" class="chip" data-diet="all" aria-pressed="true">All</button>
-        <button type="button" class="chip" data-diet="Vegetarian" aria-pressed="false">Vegetarian</button>
-        <button type="button" class="chip" data-diet="Vegan" aria-pressed="false">Vegan</button>
-        <button type="button" class="chip" data-diet="Gluten-free" aria-pressed="false">Gluten-free</button>
-        <span class="mcount" id="mCount" aria-live="polite"></span>
-      </div>
-    </div>
-    <div id="catalog"><div class="pgrid"><div class="skeleton tall"></div><div class="skeleton tall"></div><div class="skeleton tall"></div><div class="skeleton tall"></div></div></div>
-    <p class="allergy">Allergies? Every dish lists its allergens, and you can add a note to your order. If you have a severe allergy, please talk to us at the counter before ordering.</p>
-  </section>
-
-  <!-- Multicolumn -->
-  <section class="why sec" aria-labelledby="whyTitle">
-    <div class="in">
-      <div class="row-head center"><h2 id="whyTitle">Small kitchen, good ingredients</h2></div>
-      <div class="why-grid">
-        <div class="wcard"><span class="wic"><svg class="i"><use href="#i-wheat"/></svg></span><h3>Bread from down the road</h3><p>Sourdough and rye from a neighbourhood bakery, delivered every morning.</p></div>
-        <div class="wcard"><span class="wic"><svg class="i"><use href="#i-cup"/></svg></span><h3>Coffee roasted in London</h3><p>A house blend, always a double shot, with oat and soy milk for 40p.</p></div>
-        <div class="wcard"><span class="wic"><svg class="i"><use href="#i-leaf"/></svg></span><h3>A menu that follows the seasons</h3><p>We change a few plates as the produce changes, so there's usually something new.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Image with text: about -->
-  <section class="in sec iwt flip" id="about" aria-labelledby="aboutTitle">
+  <!-- About preview -->
+  <section class="in sec iwt flip" aria-labelledby="aboutTitle">
     <figure class="iwt-media"><img src="/img/plating.jpg" alt="Our cook finishing a dish in the kitchen" loading="lazy" width="900" height="1000"><figcaption><b>12</b>seats at one long table</figcaption></figure>
     <div class="iwt-tx">
       <span class="eyebrow">About us</span>
       <h2 id="aboutTitle">A small kitchen with a long table</h2>
-      <p>Fieldfare is a twelve-seat brunch spot on Church Street. Most weekends there's a queue out the door by ten, so we made it easy to order ahead and walk straight in.</p>
-      <p>Our bread comes from a bakery down the road, the coffee is roasted in London, and the menu changes with the seasons.</p>
-      <span class="sig">See you in the morning.</span>
+      <p>Fieldfare is a twelve-seat brunch spot on Church Street. Bread from a bakery down the road, coffee roasted in London, and a menu that changes with the seasons.</p>
+      <a class="link-arrow" href="/about">Read our story <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </section>
 
-  <section class="in sec" id="visit" aria-labelledby="visitTitle">
-    <div class="row-head"><h2 id="visitTitle">Opening hours and how to find us</h2></div>
-    <div class="visit">
-      <div class="vcard"><h3>Opening hours</h3>
-        <ul class="hours" id="hours">
-          <li><span>Wednesday to Sunday</span><span>8am to 3pm</span></li>
-          <li class="closed"><span>Monday and Tuesday</span><span>Closed</span></li>
-        </ul>
-        <p class="fine" style="margin-top:12px" id="lastOrder">Online orders close 30 minutes before we do.</p>
-      </div>
-      <div class="vcard"><h3>Find us</h3>
-        <div class="contact">
-          <div><svg class="i"><use href="#i-pin"/></svg><span>Church Street, Stoke Newington<small>London N16. Ten minutes' walk from Stoke Newington station.</small></span></div>
-          <div><svg class="i"><use href="#i-coin"/></svg><span>Paying<small>Card or cash at the counter. Nothing is charged online.</small></span></div>
-          <div><svg class="i"><use href="#i-leaf"/></svg><span>Dogs welcome<small>Well-behaved dogs are welcome at the counter.</small></span></div>
-        </div>
+  <!-- Visit preview -->
+  <section class="visit-teaser" aria-labelledby="visitTitle">
+    <div class="in sec">
+      <div class="row-head"><h2 id="visitTitle">Come and find us</h2><a class="link-arrow" href="/visit">Hours and directions <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      <div class="why-grid">
+        <div class="wcard"><span class="wic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><h3 id="todayHours">Wednesday to Sunday, 8am to 3pm</h3><p id="todaySub">Online orders close 30 minutes before we do.</p></div>
+        <div class="wcard"><span class="wic"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span><h3>Church Street, N16</h3><p>Ten minutes' walk from Stoke Newington station, five from Clissold Park.</p></div>
+        <div class="wcard"><span class="wic"><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg></span><h3>Pay when you collect</h3><p>Card or cash at the counter. Nothing is charged online.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- Collapsible content -->
-  <section class="in sec faq" id="faq" aria-labelledby="faqTitle">
-    <div class="row-head"><div><h2 id="faqTitle">Questions we get asked</h2><p>Something else on your mind? Ask us at the counter, we're happy to help.</p></div></div>
-    <div class="qa">
-      <details><summary>Do you deliver?</summary><p>No, we're pickup only. Order online, choose a time, and collect from the counter on Church Street.</p></details>
-      <details><summary>How do I pay?</summary><p>At the counter when you collect, by card or cash. Nothing is charged online.</p></details>
-      <details><summary>How will I know my order is ready?</summary><p>After you order you get your own order page that updates by itself: received, being prepared, ready. If you give us your email, we'll also email you when it's ready.</p></details>
-      <details><summary>I have an allergy. Can I still order?</summary><p>Every dish lists its allergens, and you can add a note for the kitchen. Our kitchen handles nuts, gluten and dairy, so we can't promise anything is completely free of them. If your allergy is severe, please talk to us before ordering.</p></details>
-      <details><summary>Can I order for later, or for tomorrow?</summary><p>Yes. Pick any 15-minute time that's still open. When we're closed, you can order ahead for our next opening day.</p></details>
-      <details><summary>What if I need to change my order?</summary><p>Tell us when you arrive, or place a new order and mention it at the counter. If the kitchen hasn't started yet, we'll happily change it.</p></details>
-    </div>
-  </section>
-
-  <!-- Email signup -->
   <section class="signup" aria-labelledby="nlTitle">
     <div class="in signup-in">
       <h2 id="nlTitle">Join our mailing list</h2>
@@ -205,23 +199,23 @@
 <footer class="foot">
   <div class="in fgrid">
     <div class="fcol"><a class="logo" href="/"><b>Fieldfare</b></a><p>A small brunch kitchen on Church Street. Cooked to order, ready for pickup.</p></div>
-    <div class="fcol"><h4>Explore</h4><ul><li><a href="/#menu">Menu</a></li><li><a href="/#favourite">House favourite</a></li><li><a href="/#order">Ordering ahead</a></li><li><a href="/#faq">Questions</a></li></ul></div>
+    <div class="fcol"><h4>Explore</h4><ul><li><a href="/menu">Menu</a></li><li><a href="/pickup">Order ahead</a></li><li><a href="/about">About us</a></li><li><a href="/visit">Visit us</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
     <div class="fcol"><h4>Opening hours</h4><ul id="fHours"><li>Wednesday to Sunday, 8am to 3pm</li><li>Monday and Tuesday, closed</li></ul></div>
     <div class="fcol"><h4>Find us</h4><ul><li>Church Street, Stoke Newington</li><li>London N16</li><li>Pickup only, pay when you collect</li></ul></div>
   </div>
-  <div class="in fbot"><span>© 2026 Fieldfare · Church Street, Stoke Newington, London N16</span><span><a href="/privacy">Privacy</a> · A project by Peace Ejiga</span></div>
+  <div class="in fbot"><span>© 2026 Fieldfare · Church Street, Stoke Newington, London N16</span><span>A project by Peace Ejiga</span></div>
 </footer>
 
 <dialog class="dish" id="dish" aria-labelledby="dTitle">
   <div class="dwrap">
     <div class="dimg"><img id="dImg" alt=""></div>
     <div class="dbody">
-      <button class="x" type="button" id="dClose" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+      <button class="x" type="button" id="dClose" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
       <div class="tags" id="dTags"></div>
       <h3 id="dTitle">Dish</h3>
       <p class="feat-price" id="dPrice"></p>
       <p class="lead" id="dDesc"></p>
-      <a class="link-arrow" id="dMore" href="/">See full details <svg class="i"><use href="#i-arrow"/></svg></a>
+      <a class="link-arrow" id="dMore" href="/menu">See full details <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <p class="allergen" id="dAll"></p>
       <div class="buy" id="dBuy"></div>
     </div>
@@ -231,8 +225,8 @@
 <div class="obar" id="obar" role="status" aria-live="polite"><span class="sum"><span id="oItems">0 items</span><b id="oTotal">£0.00</b></span><button class="btn btn-primary sm js-open-order" type="button">View order</button></div>
 <dialog class="panel" id="panel" aria-labelledby="pTitle"><div class="pn" id="pn"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script src="/js/shop.js" defer></script>
 <script src="/js/home.js" defer></script>
+<script src="/js/slides.js" defer></script>
 </body>
 </html>

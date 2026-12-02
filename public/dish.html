@@ -6,13 +6,15 @@
 <title>Fieldfare · Brunch in Stoke Newington</title>
 <meta name="description" content="A dish from Fieldfare, a small brunch kitchen on Church Street, Stoke Newington. Order online for pickup and pay when you collect.">
 <meta name="theme-color" content="#233240">
-<link rel="canonical" href="https://fieldfare-brunch.peaceomachunyiejiga.workers.dev/">
+<link rel="canonical" href="https://fieldfare-brunch.peaceomachunyiejiga.workers.dev/menu">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fieldfare">
 <meta property="og:title" content="Fieldfare · Brunch in Stoke Newington">
-<meta property="og:description" content="Order online for pickup and pay when you collect.">
-<meta property="og:url" content="https://fieldfare-brunch.peaceomachunyiejiga.workers.dev/">
+<meta property="og:description" content="A dish from Fieldfare, a small brunch kitchen on Church Street, Stoke Newington. Order online for pickup and pay when you collect.">
+<meta property="og:url" content="https://fieldfare-brunch.peaceomachunyiejiga.workers.dev/menu">
 <meta property="og:image" content="https://fieldfare-brunch.peaceomachunyiejiga.workers.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -33,21 +35,41 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></symbol>
+  <symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 13c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4Zm0 0c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4Zm0-4c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4Zm0 0c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4Zm0 8c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4Zm0 0c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></symbol>
+  <symbol id="i-chef" viewBox="0 0 24 24"><path d="M7 14v6h10v-6"/><path d="M7 14a4 4 0 1 1 1.5-7.7A4 4 0 0 1 15.5 6.3 4 4 0 1 1 17 14Z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 11h12M9 20l-2 2M15 20l2 2M9 16v4M15 16v4"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="7" cy="10" r="1.8"/><circle cx="17" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><path d="M12 12c-3 0-5 3.5-5 5.5S9 20 12 20s5-.5 5-2.5S15 12 12 12Z"/></symbol>
 </svg>
-
+<a class="skip" href="#main">Skip to content</a>
 <div class="announce"><p class="in" id="annText">Pickup only on Church Street, N16 · Pay when you collect</p></div>
 
 <header class="site-head">
   <div class="in">
+    <button class="nav-btn" type="button" id="navBtn" aria-label="Open the menu" aria-controls="navd"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <a class="logo" href="/"><b>Fieldfare</b><span>Stoke Newington</span></a>
-    <nav class="links" aria-label="Main"><a href="/#menu">Menu</a><a href="/#favourite">House favourite</a><a href="/#order">Order ahead</a><a href="/#about">About us</a><a href="/#visit">Visit us</a></nav>
+    <nav class="links" aria-label="Main"><a href="/menu" aria-current="page">Menu</a><a href="/pickup">Order ahead</a><a href="/about">About</a><a href="/visit">Visit</a></nav>
     <button class="cart-btn js-open-order" type="button" aria-label="Your order"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg><span class="lbl">Your order</span><span class="bubble js-count" hidden>0</span></button>
   </div>
 </header>
 
-<main class="in" id="pdpMain">
-  <nav class="crumbs" aria-label="You are here"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#menu" id="crSec">Menu</a><span aria-hidden="true">/</span><span id="crName" aria-current="page"></span></nav>
+<dialog class="navd" id="navd" aria-label="Site menu">
+  <div class="navd-in">
+    <div class="navd-top"><a class="logo" href="/"><b>Fieldfare</b></a><button class="x" type="button" data-close-nav aria-label="Close the menu"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <nav aria-label="Site"><a href="/">Home</a><a href="/menu" aria-current="page">Menu</a><a href="/pickup">Order ahead</a><a href="/about">About</a><a href="/visit">Visit</a></nav>
+    <a class="btn btn-primary wide" href="/menu">Order for pickup <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <p class="fine">Church Street, Stoke Newington, London N16. Pickup only, pay when you collect.</p>
+  </div>
+</dialog>
+
+<main class="in" id="main">
+  <nav class="crumbs" aria-label="You are here"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/menu">Menu</a><span aria-hidden="true">/</span><a href="/menu" id="crSec">Section</a><span aria-hidden="true">/</span><span id="crName" aria-current="page"></span></nav>
   <div class="pdp" id="pdp">
     <figure class="pdp-media"><img id="pImg" alt="" width="1000" height="1000"></figure>
     <div class="pdp-info">
@@ -55,17 +77,17 @@
       <h1 id="pName"><span class="skeleton" style="display:block;min-height:56px;width:70%"></span></h1>
       <p class="feat-price" id="pPrice"></p>
       <p class="lead" id="pDesc"></p>
-      <div class="pickup" id="pPickup"><svg class="i"><use href="#i-check"/></svg><span><b>Pickup at Fieldfare, Church Street</b><small id="pPickupSub">Checking today's hours…</small></span></div>
+      <div class="pickup" id="pPickup"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span><b>Pickup at Fieldfare, Church Street</b><small id="pPickupSub">Checking today's hours…</small></span></div>
       <div class="buy" id="pBuy"><div class="skeleton" style="min-height:110px"></div></div>
       <div>
         <details class="acc" open><summary>Allergens</summary><p id="pAll"></p></details>
-        <details class="acc"><summary>How pickup works</summary><p>Add your food, pick a time, and place your order. Your order page shows when it's being cooked and when it's ready. Pay at the counter by card or cash when you collect.</p></details>
+        <details class="acc"><summary>How pickup works</summary><p>Add your food, pick a time, and place your order. Your order page shows when it's being cooked and when it's ready. Pay at the counter by card or cash when you collect. <a href="/pickup" style="text-decoration:underline">More about ordering ahead</a></p></details>
         <details class="acc"><summary>Changes and requests</summary><p>Add a note for the kitchen at checkout. If something changes after you've ordered, tell us when you arrive, and if the kitchen hasn't started yet we'll happily change it.</p></details>
       </div>
     </div>
   </div>
   <section class="related" id="related" aria-labelledby="relTitle" hidden>
-    <div class="row-head"><h2 id="relTitle">You might also like</h2><a class="link-arrow" href="/#menu">See the full menu <svg class="i"><use href="#i-arrow"/></svg></a></div>
+    <div class="row-head"><h2 id="relTitle">You might also like</h2><a class="link-arrow" href="/menu">See the full menu <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     <div class="pgrid" id="relGrid"></div>
   </section>
 </main>
@@ -73,23 +95,23 @@
 <footer class="foot">
   <div class="in fgrid">
     <div class="fcol"><a class="logo" href="/"><b>Fieldfare</b></a><p>A small brunch kitchen on Church Street. Cooked to order, ready for pickup.</p></div>
-    <div class="fcol"><h4>Explore</h4><ul><li><a href="/#menu">Menu</a></li><li><a href="/#favourite">House favourite</a></li><li><a href="/#order">Ordering ahead</a></li><li><a href="/#faq">Questions</a></li></ul></div>
+    <div class="fcol"><h4>Explore</h4><ul><li><a href="/menu">Menu</a></li><li><a href="/pickup">Order ahead</a></li><li><a href="/about">About us</a></li><li><a href="/visit">Visit us</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
     <div class="fcol"><h4>Opening hours</h4><ul id="fHours"><li>Wednesday to Sunday, 8am to 3pm</li><li>Monday and Tuesday, closed</li></ul></div>
     <div class="fcol"><h4>Find us</h4><ul><li>Church Street, Stoke Newington</li><li>London N16</li><li>Pickup only, pay when you collect</li></ul></div>
   </div>
-  <div class="in fbot"><span>© 2026 Fieldfare · Church Street, Stoke Newington, London N16</span><span><a href="/privacy">Privacy</a> · A project by Peace Ejiga</span></div>
+  <div class="in fbot"><span>© 2026 Fieldfare · Church Street, Stoke Newington, London N16</span><span>A project by Peace Ejiga</span></div>
 </footer>
 
 <dialog class="dish" id="dish" aria-labelledby="dTitle">
   <div class="dwrap">
     <div class="dimg"><img id="dImg" alt=""></div>
     <div class="dbody">
-      <button class="x" type="button" id="dClose" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+      <button class="x" type="button" id="dClose" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
       <div class="tags" id="dTags"></div>
       <h3 id="dTitle">Dish</h3>
       <p class="feat-price" id="dPrice"></p>
       <p class="lead" id="dDesc"></p>
-      <a class="link-arrow" id="dMore" href="/">See full details <svg class="i"><use href="#i-arrow"/></svg></a>
+      <a class="link-arrow" id="dMore" href="/menu">See full details <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <p class="allergen" id="dAll"></p>
       <div class="buy" id="dBuy"></div>
     </div>
@@ -99,7 +121,6 @@
 <div class="obar" id="obar" role="status" aria-live="polite"><span class="sum"><span id="oItems">0 items</span><b id="oTotal">£0.00</b></span><button class="btn btn-primary sm js-open-order" type="button">View order</button></div>
 <dialog class="panel" id="panel" aria-labelledby="pTitle"><div class="pn" id="pn"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script src="/js/shop.js" defer></script>
 <script src="/js/dish.js" defer></script>
 </body>

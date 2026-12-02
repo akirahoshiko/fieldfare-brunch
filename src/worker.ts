@@ -95,7 +95,8 @@ export default {
 
     // One page per dish, like a shop's product page. The HTML is shared; the title,
     // description and link preview are filled in here so search engines and shared links see the dish.
-    if (p === "/menu" || p === "/menu/") return Response.redirect(new URL("/#menu", url).toString(), 302);
+    if (p === "/menu") return env.ASSETS.fetch(req);
+    if (p === "/menu/") return Response.redirect(new URL("/menu", url).toString(), 301);
     const dishMatch = p.match(/^\/menu\/([a-z0-9-]{2,40})\/?$/);
     if (dishMatch) {
       const item = findItem(dishMatch[1]);
