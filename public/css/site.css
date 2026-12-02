@@ -1,7 +1,7 @@
 /* Layout: a calm, real-restaurant home page. Sticky header, photo hero that fits one screen, short info strip, tabbed menu (each section its own screen), how ordering works, about, visit us, footer. Order flow: dish pop-up, order panel, details, confirmation. */
 :root{
-  --green:#233240; --green2:#33475A; --leaf:#C7D5E0; --gold:#D49A3A; --gold2:#E6B967; --cream:#F8F3EB; --card:#FFFFFF; --ink:#1D252D; --mute:#5C6670; --line:#E5DED3; --sage:#E8EDF1; --red:#9A3B2C;
-  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif; --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --green:#2B1B14; --green2:#4A2C1F; --leaf:#F6C9A8; --gold:#C9441B; --gold2:#FFB547; --cream:#FFF8F0; --card:#FFFFFF; --ink:#2A1D17; --mute:#6B5B53; --line:#F0E3D6; --sage:#FDEBDD; --red:#9A3B2C;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif; --script:"Caveat","Segoe Script",cursive; --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
   --head:72px;
   color-scheme:light;
 }
@@ -16,7 +16,7 @@ img{display:block}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.005em;margin:0;text-wrap:balance}
-.eyebrow{font-size:15px;color:#8E4B2E;font-weight:600}
+.eyebrow{font-size:15px;color:#C9441B;font-weight:600}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:99px;padding:0 24px;font:600 15px/1 var(--sans);cursor:pointer;border:0;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
@@ -48,7 +48,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.005em;margin:
 /* hero: fits one screen */
 .hero{position:relative;color:var(--cream);min-height:clamp(480px,calc(100svh - var(--head)),720px);display:flex;align-items:center;overflow:hidden;background:var(--green)}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,26,34,.9) 0%,rgba(18,26,34,.72) 42%,rgba(18,26,34,.2) 75%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,18,12,.9) 0%,rgba(30,18,12,.72) 42%,rgba(30,18,12,.2) 75%)}
 .hero .in{position:relative;z-index:1;width:100%;padding-block:48px}
 .hcopy{max-width:540px;display:grid;gap:20px;justify-items:start}
 .hcopy .where{font-size:15px;color:var(--leaf);font-weight:600}
@@ -90,17 +90,17 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.005em;margin:
 @media (prefers-reduced-motion:no-preference){.screen{animation:fade .35s ease both}@keyframes fade{from{opacity:.3}}}
 .cover{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--head) + 84px);border-radius:20px;overflow:hidden;color:var(--cream);min-height:440px;display:flex;flex-direction:column;justify-content:flex-end}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,50,64,0) 30%,rgba(35,50,64,.92) 88%)}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,27,20,0) 30%,rgba(43,27,20,.92) 88%)}
 .cover .tx{position:relative;z-index:1;padding:24px;display:grid;gap:6px}
 .cover h3{font-size:36px;line-height:1}
 .cover .when{font-size:14px;color:var(--leaf);font-weight:600}
 .cover p{margin:0;font-size:14.5px;color:rgba(247,243,236,.85)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.card{position:relative;cursor:pointer;transition:box-shadow .25s,transform .25s;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 20px 36px -30px rgba(35,50,64,.45);display:grid;grid-template-columns:120px minmax(0,1fr)}
+.card{position:relative;cursor:pointer;transition:box-shadow .25s,transform .25s;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 20px 36px -30px rgba(43,27,20,.45);display:grid;grid-template-columns:120px minmax(0,1fr)}
 .card .ph{position:relative;min-height:148px;background:var(--sage);overflow:hidden}
 .card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .card:hover .ph img{transform:scale(1.05)}
-.card:hover{transform:translateY(-2px);box-shadow:0 1px 0 var(--line),0 26px 40px -28px rgba(35,50,64,.55)}
+.card:hover{transform:translateY(-2px);box-shadow:0 1px 0 var(--line),0 26px 40px -28px rgba(43,27,20,.55)}
 .card:has(.nm:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
 .card .bd{padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .card .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
@@ -112,11 +112,11 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.005em;margin:
 .card .ds{font-size:14px;color:var(--mute);line-height:1.5;margin:0}
 .card .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}
 .tags{display:flex;gap:5px;flex-wrap:wrap}
-.tag{font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;background:#E8EDF1;color:#33475A}
+.tag{font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;background:#EEF3E6;color:#3F5A2E}
 .tag.hot{background:#F8E3DC;color:var(--red)}
 .tag.flag{background:#F5E6C8;color:#6E4A14}
 .card.sold{cursor:default}
-.card.sold:hover{transform:none;box-shadow:0 1px 0 var(--line),0 20px 36px -30px rgba(35,50,64,.45)}
+.card.sold:hover{transform:none;box-shadow:0 1px 0 var(--line),0 20px 36px -30px rgba(43,27,20,.45)}
 .card.sold:hover .ph img{transform:none}
 .card.sold .ph img{filter:grayscale(1);opacity:.6}
 .card.sold .nm,.card.sold:hover .nm{cursor:default;text-decoration:none;color:var(--mute)}
@@ -156,7 +156,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.005em;margin:
 .hours li.closed span:last-child{color:var(--mute)}
 .contact{display:grid;gap:14px;font-size:15px}
 .contact div{display:flex;gap:12px;align-items:flex-start}
-.contact svg.i{color:#8E4B2E;margin-top:3px}
+.contact svg.i{color:#C9441B;margin-top:3px}
 .contact small{display:block;color:var(--mute);font-size:14px}
 
 /* footer */
@@ -172,7 +172,7 @@ dialog{border:0;padding:0;color:var(--ink)}
 dialog:focus,dialog:focus-visible{outline:none}
 form{margin:0}
 dialog.dish{border-radius:24px;width:min(820px,calc(100% - 24px));max-height:calc(100svh - 24px);background:var(--cream);box-shadow:0 40px 100px -20px rgba(0,0,0,.5);overflow:hidden}
-dialog::backdrop{background:rgba(18,26,34,.55)}
+dialog::backdrop{background:rgba(30,18,12,.55)}
 .dwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-height:calc(100svh - 24px)}
 .dimg{position:relative;min-height:320px}
 .dimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -271,7 +271,7 @@ dialog.panel{margin:0 0 0 auto;height:100%;max-height:100%;width:min(440px,100%)
   .dimg{min-height:220px;height:220px}
   .dbody{overflow:visible;max-height:none}
   .dfoot{bottom:0}
-  .hero::after{background:linear-gradient(180deg,rgba(18,26,34,.55) 0%,rgba(18,26,34,.88) 60%)}
+  .hero::after{background:linear-gradient(180deg,rgba(30,18,12,.55) 0%,rgba(30,18,12,.88) 60%)}
   .hero{align-items:flex-end}
 }
 @media (max-width:520px){
@@ -307,9 +307,9 @@ dialog.panel{margin:0 0 0 auto;height:100%;max-height:100%;width:min(440px,100%)
 /* ---------- order status page ---------- */
 .ostage{padding-block:40px 80px}
 .ogrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:start}
-.ocard{background:var(--card);border-radius:22px;padding:28px;box-shadow:0 1px 0 var(--line),0 24px 40px -34px rgba(35,50,64,.45)}
+.ocard{background:var(--card);border-radius:22px;padding:28px;box-shadow:0 1px 0 var(--line),0 24px 40px -34px rgba(43,27,20,.45)}
 .ohead{display:grid;gap:6px;margin-bottom:22px}
-.ohead .num{font-size:15px;color:#8E4B2E;font-weight:600}
+.ohead .num{font-size:15px;color:#C9441B;font-weight:600}
 .ohead h1{font-size:clamp(34px,4vw,48px);line-height:1.08}
 .ohead p{margin:0;color:var(--mute);font-size:16px}
 .progress{list-style:none;margin:0;padding:0;display:grid;gap:0}

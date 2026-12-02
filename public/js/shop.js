@@ -67,8 +67,8 @@
       '<div class="pc-info"><h3 class="pc-title"><a href="' + url + '">' + esc(it.name) + "</a></h3>" +
       '<p class="pc-desc">' + esc(it.desc) + "</p>" +
       '<div class="pc-row"><span class="price">' + gbp(it.price) + "</span>" + (it.tags.length ? '<span class="pc-tags">' + it.tags.map(esc).join(" · ") + "</span>" : "") + "</div></div>" +
-      (sold ? '<button class="pc-add" type="button" disabled>Sold out for today</button>'
-        : '<button class="pc-add" type="button" data-add="' + it.id + '" aria-label="' + (choose ? "Choose options for " : "Add to order: ") + esc(it.name) + '">' + (choose ? "Choose options" : ic("plus") + "Add to order") + "</button>") +
+      (sold ? '<button class="pc-add" type="button" disabled aria-label="' + esc(it.name) + ' is sold out for today">' + ic("x") + "</button>"
+        : '<button class="pc-add" type="button" data-add="' + it.id + '" aria-label="' + (choose ? "Choose options for " : "Add to order: ") + esc(it.name) + '" title="' + (choose ? "Choose options" : "Add to order") + '">' + ic("plus") + "</button>") +
       "</article>";
   };
 

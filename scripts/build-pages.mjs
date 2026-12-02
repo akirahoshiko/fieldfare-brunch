@@ -39,7 +39,7 @@ function head({ title, desc, path, preload }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title>
 <meta name="description" content="${desc}">
-<meta name="theme-color" content="#233240">
+<meta name="theme-color" content="#C9441B">
 <link rel="canonical" href="${SITE}${path}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fieldfare">
@@ -54,7 +54,7 @@ function head({ title, desc, path, preload }) {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Caveat:wght@600&family=Manrope:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/shop.css">${preload ? `\n<link rel="preload" as="image" href="${preload}">` : ""}
 </head>
@@ -220,7 +220,7 @@ ${[0, 1].map((n) => `      <ul${n ? ' aria-hidden="true"' : ""}>
     <div class="in feat" id="feat">
       <figure class="feat-media"><img id="fImg" src="/img/shak1.jpg" alt="Turkish eggs" loading="lazy" width="900" height="1000"></figure>
       <div class="feat-info">
-        <span class="eyebrow">Our house favourite</span>
+        <span class="eyebrow">Recommended by our chef</span>
         <div class="tags" id="fTags"></div>
         <h2 id="fName">Turkish eggs</h2>
         <p class="feat-price" id="fPrice"></p>
