@@ -54,7 +54,7 @@ function head({ title, desc, path, preload }) {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Caveat:wght@600&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/shop.css">${preload ? `\n<link rel="preload" as="image" href="${preload}">` : ""}
 </head>
@@ -172,9 +172,9 @@ pages["index.html"] = head({ title: "Fieldfare · Brunch in Stoke Newington", de
       <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
         <img src="/img/room.jpg" alt="Inside Fieldfare on a weekday morning" fetchpriority="high">
         <div class="in slide-in"><div class="banner-box">
-          <span class="where">Brunch on Church Street, N16</span>
-          <h1>Good food for slow mornings, <em>ready when you are.</em></h1>
-          <p>Eggs, fresh bakes and proper coffee, cooked to order. Order online for pickup and pay when you collect.</p>
+          <span class="where">Stoke Newington, London N16</span>
+          <h1>Brunch on Church Street, cooked to order</h1>
+          <p>Eggs, fresh bakes and coffee. Order online, pick a time, and pay when you collect.</p>
           <div class="hrow"><a class="btn btn-primary" href="/menu">Order for pickup ${i("arrow")}</a></div>
         </div></div>
       </div>
@@ -182,17 +182,17 @@ pages["index.html"] = head({ title: "Fieldfare · Brunch in Stoke Newington", de
         <img src="/img/frenchtoast.jpg" alt="Brioche French toast with banana and blueberries" loading="lazy">
         <div class="in slide-in"><div class="banner-box">
           <span class="where">New on the menu</span>
-          <h2 class="h1">Brioche French toast, <em>banana and sea salt.</em></h2>
-          <p>Thick-cut brioche, caramelised banana and maple syrup. On the menu every day until 2:30pm.</p>
+          <h2 class="h1">Brioche French toast with caramelised banana</h2>
+          <p>Thick-cut brioche, maple syrup and sea salt. Served every day until 2:30pm.</p>
           <div class="hrow"><a class="btn btn-primary" href="/menu/french-toast">Order it ${i("arrow")}</a><a class="btn btn-light" href="/menu">See the menu</a></div>
         </div></div>
       </div>
       <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
         <img src="/img/buns.jpg" alt="Cardamom buns fresh from the oven" loading="lazy">
         <div class="in slide-in"><div class="banner-box">
-          <span class="where">Baked here every morning</span>
-          <h2 class="h1">Fresh from 8am, <em>gone by noon.</em></h2>
-          <p>Cardamom buns, croissants and banana bread, baked in small batches. When they're gone, they're gone.</p>
+          <span class="where">Bakes</span>
+          <h2 class="h1">Buns, croissants and banana bread</h2>
+          <p>Baked here in small batches from 8am. Order ahead if you want one saved for you.</p>
           <div class="hrow"><a class="btn btn-primary" href="/menu/bakes">See the bakes ${i("arrow")}</a></div>
         </div></div>
       </div>
@@ -236,8 +236,8 @@ ${[0, 1].map((n) => `      <ul${n ? ' aria-hidden="true"' : ""}>
   <section class="in sec iwt" aria-labelledby="orderTitle">
     <figure class="iwt-media"><img src="/img/barista.jpg" alt="A barista making coffee at the counter" loading="lazy" width="900" height="1000"></figure>
     <div class="iwt-tx">
-      <span class="eyebrow">Ordering ahead</span>
-      <h2 id="orderTitle">Your brunch, <em>at the time you choose.</em></h2>
+      <span class="eyebrow">Pickup</span>
+      <h2 id="orderTitle">Choose a pickup time</h2>
       <p>Choose your food, pick a time, and your order page shows when it's ready. Pay at the counter when you collect.</p>
       ${slotCard}
       <a class="link-arrow" href="/pickup">How pickup works ${i("arrow")}</a>
@@ -269,13 +269,13 @@ ${[0, 1].map((n) => `      <ul${n ? ' aria-hidden="true"' : ""}>
 
   <!-- Photo gallery -->
   <section class="in sec gallery-sec" aria-labelledby="galTitle">
-    <div class="row-head"><div><span class="eyebrow">On Church Street</span><h2 id="galTitle">Mornings at <em>Fieldfare</em></h2></div><a class="link-arrow" href="/about">Meet the team ${i("arrow")}</a></div>
+    <div class="row-head"><div><span class="eyebrow">Gallery</span><h2 id="galTitle">Inside Fieldfare</h2></div><a class="link-arrow" href="/about">Meet the team ${i("arrow")}</a></div>
     <div class="gallery">
-      <figure class="g1"><img src="/img/baristas.jpg" alt="Two of our team laughing behind the counter" loading="lazy" width="900" height="900"><figcaption>The morning crew, from 7:30am</figcaption></figure>
-      <figure class="g2"><img src="/img/pour.jpg" alt="Milk being poured into a flat white" loading="lazy" width="600" height="600"><figcaption>Always a double shot</figcaption></figure>
-      <figure class="g3"><img src="/img/granola.jpg" alt="A granola bowl with yoghurt and blackberries" loading="lazy" width="600" height="600"><figcaption>Our own granola</figcaption></figure>
-      <figure class="g4"><img src="/img/sandwich.jpg" alt="A brunch sandwich wrapped to take away" loading="lazy" width="600" height="600"><figcaption>Wrapped for the park</figcaption></figure>
-      <figure class="g5"><img src="/img/latte.jpg" alt="A latte with leaf art on a wooden table" loading="lazy" width="600" height="600"><figcaption>Oat milk? Of course</figcaption></figure>
+      <figure class="g1"><img src="/img/baristas.jpg" alt="Two of our team laughing behind the counter" loading="lazy" width="900" height="900"><figcaption>Our team</figcaption></figure>
+      <figure class="g2"><img src="/img/pour.jpg" alt="Milk being poured into a flat white" loading="lazy" width="600" height="600"><figcaption>Flat white</figcaption></figure>
+      <figure class="g3"><img src="/img/granola.jpg" alt="A granola bowl with yoghurt and blackberries" loading="lazy" width="600" height="600"><figcaption>Granola bowl</figcaption></figure>
+      <figure class="g4"><img src="/img/sandwich.jpg" alt="A brunch sandwich wrapped to take away" loading="lazy" width="600" height="600"><figcaption>Wrapped to take away</figcaption></figure>
+      <figure class="g5"><img src="/img/latte.jpg" alt="A latte with leaf art on a wooden table" loading="lazy" width="600" height="600"><figcaption>Latte</figcaption></figure>
     </div>
   </section>
 ${signup}
@@ -298,7 +298,7 @@ pages["menu.html"] = head({ title: "Menu · Fieldfare", desc: "Brunch, sides, fr
     <div class="mtiles" id="menuTiles"><div class="skeleton tall"></div><div class="skeleton tall"></div><div class="skeleton tall"></div></div>
     <p class="allergy">Allergies? Every dish lists its allergens, and you can add a note to your order. If you have a severe allergy, please talk to us at the counter before ordering.</p>
   </section>
-${ctaBand("Not sure when you'll be hungry?", "Pick any 15-minute pickup time, today or our next opening day.", "/pickup", "Choose a pickup time")}
+${ctaBand("Order for later", "Pick any 15-minute pickup time today or on our next opening day.", "/pickup", "Choose a pickup time")}
 </main>
 ` + footer + scripts(["home.js"]);
 
@@ -328,12 +328,12 @@ pages["section.html"] = head({ title: "Menu · Fieldfare", desc: "A menu from Fi
       <div class="tiles four" id="moreTiles"></div>
     </div>
   </section>
-${ctaBand("Not sure when you'll be hungry?", "Pick any 15-minute pickup time, today or our next opening day.", "/pickup", "Choose a pickup time")}
+${ctaBand("Order for later", "Pick any 15-minute pickup time today or on our next opening day.", "/pickup", "Choose a pickup time")}
 </main>
 ` + footer + scripts(["home.js"]);
 
 pages["pickup.html"] = head({ title: "Order ahead for pickup · Fieldfare", desc: "How ordering ahead works at Fieldfare: choose your food, pick a 15-minute time, watch your order page, and pay when you collect.", path: "/pickup" }) + header("/pickup") +
-`<main id="main">` + pageHead({ eyebrow: "Order ahead", h1: "Order ahead, <em>walk straight in.</em>", text: "Most weekends there's a queue by ten. Order online, choose when you'd like to collect, and your food will be waiting at the counter.", img: "/img/sandwich.jpg", alt: "A brunch sandwich wrapped to take away" }) + `
+`<main id="main">` + pageHead({ eyebrow: "Order ahead", h1: "Order ahead for pickup", text: "Most weekends there's a queue by ten. Order online, choose when you'd like to collect, and your food will be waiting at the counter.", img: "/img/sandwich.jpg", alt: "A brunch sandwich wrapped to take away" }) + `
   <section class="in sec" aria-labelledby="howTitle">
     <div class="row-head"><h2 id="howTitle">How it works</h2></div>
     <ol class="steps4">
@@ -368,12 +368,12 @@ pages["pickup.html"] = head({ title: "Order ahead for pickup · Fieldfare", desc
       ["I have an allergy. Can I still order?", "Every dish lists its allergens, and you can add a note for the kitchen. Our kitchen handles nuts, gluten and dairy, so we can't promise anything is completely free of them. If your allergy is severe, please talk to us before ordering."],
     ])}
   </section>
-${ctaBand("Ready to order?", "Everything on the menu can be ready in about 15 minutes.", "/menu", "See the menu")}
+${ctaBand("Ready to order?", "Most dishes are ready in about 15 minutes.", "/menu", "See the menu")}
 </main>
 ` + footer + scripts(["home.js"]);
 
 pages["about.html"] = head({ title: "About us · Fieldfare", desc: "Fieldfare is a twelve-seat brunch kitchen on Church Street, Stoke Newington, with bread from down the road and coffee roasted in London.", path: "/about" }) + header("/about") +
-`<main id="main">` + pageHead({ eyebrow: "About us", h1: "A small kitchen <em>with a long table.</em>", text: "Twelve seats, one long table, and a kitchen that cooks everything to order. We've been feeding Stoke Newington since our first Saturday queue.", img: "/img/baristas.jpg", alt: "Two of our team behind the counter" }) + `
+`<main id="main">` + pageHead({ eyebrow: "About us", h1: "About Fieldfare", text: "Twelve seats, one long table, and a kitchen that cooks everything to order. We've been feeding Stoke Newington since our first Saturday queue.", img: "/img/baristas.jpg", alt: "Two of our team behind the counter" }) + `
   <section class="in sec iwt flip" aria-labelledby="storyTitle">
     <figure class="iwt-media"><img src="/img/plating.jpg" alt="Our cook finishing a dish in the kitchen" loading="lazy" width="900" height="1000"><figcaption><b>12</b>seats at one long table</figcaption></figure>
     <div class="iwt-tx">
@@ -381,13 +381,12 @@ pages["about.html"] = head({ title: "About us · Fieldfare", desc: "Fieldfare is
       <h2 id="storyTitle">Why we made ordering ahead easy</h2>
       <p>Fieldfare is a twelve-seat brunch spot on Church Street. Most weekends there's a queue out the door by ten, and we hated watching people give up and walk away hungry.</p>
       <p>So we built our own way to order ahead. You choose a time, we cook it fresh for that time, and you walk straight in. No apps, no fees, and you pay at the counter like always.</p>
-      <span class="sig">See you in the morning.</span>
     </div>
   </section>
 
   <section class="why sec" aria-labelledby="whyTitle">
     <div class="in">
-      <div class="row-head center"><h2 id="whyTitle">Small kitchen, good ingredients</h2></div>
+      <div class="row-head center"><h2 id="whyTitle">What goes into the food</h2></div>
       <div class="why-grid">
         <div class="wcard"><span class="wic">${i("wheat")}</span><h3>Bread from down the road</h3><p>Sourdough and rye from a neighbourhood bakery, delivered every morning.</p></div>
         <div class="wcard"><span class="wic">${i("cup")}</span><h3>Coffee roasted in London</h3><p>A house blend, always a double shot, with oat and soy milk for 40p.</p></div>
@@ -400,17 +399,17 @@ pages["about.html"] = head({ title: "About us · Fieldfare", desc: "Fieldfare is
     <figure class="iwt-media"><img src="/img/croissant.jpg" alt="Fresh croissants on a baking tray" loading="lazy" width="900" height="1000"></figure>
     <div class="iwt-tx">
       <span class="eyebrow">Baked here</span>
-      <h2 id="bakeTitle">Fresh from 8am, gone by noon</h2>
-      <p>Our buns, croissants and banana bread are baked in small batches every morning. When they're gone, they're gone, so order ahead if you've got your eye on one.</p>
+      <h2 id="bakeTitle">Baked here every morning</h2>
+      <p>Our buns, croissants and banana bread are baked in small batches from 8am. They often sell out by noon, so order ahead if you want one.</p>
       <a class="link-arrow" href="/menu#sec-bakes">See today's bakes ${i("arrow")}</a>
     </div>
   </section>
-${ctaBand("Come hungry.", "Order ahead for pickup, or grab a seat at the long table.", "/menu", "See the menu")}
+${ctaBand("Order for pickup", "Choose your food online and collect it from the counter.", "/menu", "See the menu")}
 </main>
 ` + footer + scripts(["home.js"]);
 
 pages["visit.html"] = head({ title: "Visit us · Fieldfare", desc: "Opening hours, address and how to find Fieldfare on Church Street, Stoke Newington, London N16.", path: "/visit" }) + header("/visit") +
-`<main id="main">` + pageHead({ eyebrow: "Visit us", h1: "Find us on <em>Church Street.</em>", text: "We're open Wednesday to Sunday. Order ahead for pickup, or come in and grab a seat at the long table.", img: "/img/terrace.jpg", alt: "Friends sharing brunch at an outdoor table" }) + `
+`<main id="main">` + pageHead({ eyebrow: "Visit us", h1: "Visit us", text: "We're open Wednesday to Sunday. Order ahead for pickup, or come in and grab a seat at the long table.", img: "/img/terrace.jpg", alt: "Friends sharing brunch at an outdoor table" }) + `
   <section class="in sec" aria-labelledby="hoursTitle">
     <div class="visit">
       <div class="vcard"><h2 class="h3" id="hoursTitle">Opening hours</h2>
@@ -440,7 +439,7 @@ pages["visit.html"] = head({ title: "Visit us · Fieldfare", desc: "Opening hour
       ["Where can I eat my pickup order?", "Everything is wrapped to go. Clissold Park is five minutes' walk away, and on sunny days that's where most of our pickups end up."],
     ])}
   </section>
-${ctaBand("Skip the queue.", "Order ahead and your food will be waiting at the counter.", "/menu", "Order for pickup")}
+${ctaBand("Order ahead", "Your food will be ready at the counter when you arrive.", "/menu", "Order for pickup")}
 ${signup}
 </main>
 ` + footer + scripts(["home.js"]);

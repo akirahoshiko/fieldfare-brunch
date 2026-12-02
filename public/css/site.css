@@ -1,7 +1,7 @@
 /* Layout: a calm, real-restaurant home page. Sticky header, photo hero that fits one screen, short info strip, tabbed menu (each section its own screen), how ordering works, about, visit us, footer. Order flow: dish pop-up, order panel, details, confirmation. */
 :root{
   --green:#14120F; --green2:#2A2620; --leaf:#E3C27A; --gold:#C9A24A; --gold2:#E3C27A; --cream:#FFFFFF; --card:#FFFFFF; --ink:#1A1814; --mute:#66615A; --line:#EEE8DC; --sage:#FAF4E6; --gold-text:#8A6A1E; --red:#9A3B2C;
-  --serif:"Fraunces",Georgia,"Times New Roman",serif; --script:"Caveat","Segoe Script",cursive; --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --script:var(--serif); --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --head:72px;
   color-scheme:light;
 }
@@ -15,7 +15,7 @@ img{display:block}
 .in{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.005em;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.025em;margin:0;text-wrap:balance}
 .eyebrow{font-size:15px;color:#C9441B;font-weight:600}
 
 /* buttons */

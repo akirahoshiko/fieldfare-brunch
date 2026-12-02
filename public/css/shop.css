@@ -833,3 +833,71 @@ dialog.navd nav a[aria-current="page"],.pill:has(input:checked),.pill:has(input:
 .wcard{background:#fff}
 .visit-teaser .wcard,.why .wcard{box-shadow:0 1px 0 var(--line)}
 .skip{color:var(--green)}
+
+/* ======================================================================
+   Product-style type and shapes: one sans family, plain headings,
+   tighter corners, consistent sizes. Loaded last.
+   ====================================================================== */
+body{font-size:15.5px;line-height:1.6;letter-spacing:-.003em}
+h1,h2,h3,h4{font-family:var(--sans);font-weight:700;letter-spacing:-.025em;line-height:1.12}
+em{font-style:normal!important;font-weight:inherit!important;color:inherit!important}
+.logo b,.site-head .logo b,.foot .logo b{font:700 22px/1 var(--sans);letter-spacing:-.035em}
+.logo span{font-size:12.5px;font-weight:500}
+
+/* small labels: plain, no handwriting */
+.eyebrow,.phead .eyebrow{font:600 13.5px/1.3 var(--sans);letter-spacing:0;color:var(--gold-text)}
+.slide .banner-box .where{font:600 14px/1.3 var(--sans);color:var(--gold2)}
+.feat-sec .eyebrow{color:var(--gold2)}
+.sig{display:none}
+
+/* heading sizes */
+.slide .banner-box h1,.slide .banner-box .h1{font-size:clamp(32px,3.5vw,48px);font-weight:700;letter-spacing:-.035em;line-height:1.06;max-width:17ch}
+.row-head h2,.count-h{font-size:clamp(24px,2.4vw,34px)}
+.phead h1{font-size:clamp(32px,3.6vw,48px);letter-spacing:-.035em}
+.phead-tx p{font-size:16.5px}
+.feat-info h2{font-size:clamp(30px,3vw,42px);letter-spacing:-.03em}
+.iwt-tx h2{font-size:clamp(26px,2.6vw,36px)}
+.cta-band h2,.signup h2{font-size:clamp(22px,2.2vw,30px)}
+.msec-head h3{font-size:26px}
+.wcard h3,.visit-teaser .wcard h3{font-size:18px;font-weight:600;letter-spacing:-.015em}
+.steps4 h3{font-size:18px;font-weight:600}
+.vcard h3,.vcard .h3{font-size:20px}
+.mcard-tx b{font:700 22px/1.2 var(--sans);letter-spacing:-.025em}
+.tile-tx b{font:600 16px/1.3 var(--sans);letter-spacing:-.01em}
+.pc-title{font:600 16px/1.3 var(--sans);letter-spacing:-.01em}
+.pc-row .price{font-size:15.5px;font-weight:700}
+.feat-price,.pdp-info .feat-price{font-size:18px;font-weight:600}
+.pdp-info h1{font-size:clamp(32px,3.4vw,44px);letter-spacing:-.035em}
+dialog.dish .dbody h3{font-size:26px}
+.pn h3{font-size:24px}
+.done h3{font-size:28px}
+.navd nav a{font:600 20px/1.3 var(--sans);letter-spacing:-.02em}
+.qa summary{font-weight:600;font-size:15.5px}
+.iwt-media figcaption b{font:700 26px/1 var(--sans)}
+.ohead h1{letter-spacing:-.035em}
+
+/* ticker and captions in plain type */
+.marquee li{font:500 14.5px/1.2 var(--sans);letter-spacing:0;padding:0 22px}
+.marquee li::after{margin-left:34px;width:4px;height:4px}
+.marquee ul{padding:12px 0}
+.gallery figcaption{font:600 12.5px/1.2 var(--sans);padding:6px 11px;border-radius:8px}
+
+/* steps: small plain numbers */
+.steps4 .n{position:static;font:700 12.5px/1 var(--sans);color:var(--gold-text);background:var(--sage);border-radius:6px;padding:5px 8px;justify-self:start}
+
+/* tighter corners */
+.btn{border-radius:10px;font-weight:600;letter-spacing:-.005em}
+.btn.sm{border-radius:9px}
+.cart-btn,.nav-btn{border-radius:10px}
+.pcard{border-radius:16px}
+.pc-media{border-radius:10px}
+.feat-media,.iwt-media,.phead-media,.mcard-media,.gallery figure,.pdp-media,.dimg{border-radius:14px}
+.slot-card,.wcard,.vcard,.steps4 li,.qa details,.allergen,.pickup,.notice,.empty,.lines li,.track,.ocard{border-radius:14px}
+.qslot,.slot,.pill,.choice,.chip,.qty,.field input,.field textarea,.nl input{border-radius:10px}
+.qty button{border-radius:8px}
+.badge,.tag{border-radius:6px}
+.links a{border-radius:8px}
+dialog.dish{border-radius:18px}
+.iwt-media figcaption{border-radius:10px}
+.lines img{border-radius:8px}
+.sl-dots{border-radius:99px}
