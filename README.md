@@ -8,7 +8,12 @@ A self-initiated project by Peace Ejiga.
 
 | Page | Who it's for | What it does |
 |---|---|---|
-| `/` | Guests | Menu in five sections, dish options and allergens, order panel, checkout with live pickup times |
+| `/` | Guests | Home page: slideshow, menu sections, chef's recommendation with options, live pickup times, about, visit, gallery, mailing list |
+| `/menu`, `/menu/<menu>` | Guests | All eight menus (brunch, West African, Mexican, Asian, sides, bakes, coffee, drinks), each on its own page with filter and sort |
+| `/menu/<dish>` | Guests | One page per dish: photo, options, allergens, pickup info, more dishes. Title, link preview and structured data are filled in by the Worker |
+| `/cart` | Guests | The order in full with quantities, then checkout with live pickup times. The same order also opens as a slide-out drawer on every page |
+| `/pickup`, `/about`, `/visit` | Guests | How ordering ahead works, the story, opening hours and directions |
+| `/privacy`, `/terms` | Guests | Privacy policy and ordering terms |
 | `/order/<link>` | The guest who ordered | Live status (received, being prepared, ready), their items and total, their ticket as the kitchen sees it |
 | `/kitchen` | Staff, password protected | New, In progress and Ready columns, sound for new orders, timers that change colour, "all day" counts, tick-off items, undo and recall, sold-out switches |
 | `/owner` | Owner, password protected | Today's orders and takings, best sellers, pause online orders, sold-out dishes, opening hours, cancel an order |
@@ -31,7 +36,11 @@ src/
   menu.ts     dishes, options, prices, allergens
   time.ts     London time, opening hours, slot helpers
 public/       pages, styles, scripts and photos
+scripts/
+  build-pages.mjs   builds the guest pages in public/ from one shared template (npm run pages)
 ```
+
+The guest pages share one header, footer, order drawer and quick-add pop-up. Edit `scripts/build-pages.mjs`, then run `npm run pages`, rather than editing those HTML files by hand.
 
 ## Run it locally
 
