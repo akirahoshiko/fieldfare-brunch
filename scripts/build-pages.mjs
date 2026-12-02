@@ -251,7 +251,7 @@ pages["index.html"] = head({ title: "Fieldfare · Brunch in Stoke Newington", de
         <span class="eyebrow">Pickup</span>
         <h2 id="orderTitle">Choose a pickup time</h2>
         <p>Choose your food, pick a time, and your order page shows when it's ready. Pay at the counter when you collect.</p>
-        <ul class="perks"><li>${i("chef")}Ready in about 15 minutes</li><li>${i("coin")}Pay at the counter</li><li>${i("bag")}No booking fee</li></ul>
+        <ul class="perks"><li>${i("chef")}Cooked to order</li><li>${i("coin")}Pay at the counter</li><li>${i("bag")}No booking fee</li></ul>
         <div class="slot-card">
           <div class="qslots" id="bandSlots" role="group" aria-label="Pickup time"><p class="fine">Finding pickup times…</p></div>
           <p class="fine" id="bandNote">You can change this at checkout.</p>
