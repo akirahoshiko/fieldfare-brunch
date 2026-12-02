@@ -175,7 +175,7 @@ pages["index.html"] = head({ title: "Fieldfare · Brunch in Stoke Newington", de
           <span class="where">Brunch on Church Street, N16</span>
           <h1>Good food for slow mornings, <em>ready when you are.</em></h1>
           <p>Eggs, fresh bakes and proper coffee, cooked to order. Order online for pickup and pay when you collect.</p>
-          <div class="hrow"><a class="btn btn-primary" href="/menu">Order for pickup ${i("arrow")}</a><a class="btn btn-light" href="/pickup">How pickup works</a></div>
+          <div class="hrow"><a class="btn btn-primary" href="/menu">Order for pickup ${i("arrow")}</a></div>
         </div></div>
       </div>
       <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
@@ -188,43 +188,25 @@ pages["index.html"] = head({ title: "Fieldfare · Brunch in Stoke Newington", de
         </div></div>
       </div>
       <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
-        <img src="/img/bread.jpg" alt="A table of brunch plates seen from above" loading="lazy">
+        <img src="/img/buns.jpg" alt="Cardamom buns fresh from the oven" loading="lazy">
         <div class="in slide-in"><div class="banner-box">
-          <span class="where">Order ahead</span>
-          <h2 class="h1">Skip the queue, <em>not breakfast.</em></h2>
-          <p>Pick any 15-minute pickup time, watch your order page, and walk straight in when it's ready.</p>
-          <div class="hrow"><a class="btn btn-primary" href="/pickup">Choose a pickup time ${i("arrow")}</a></div>
+          <span class="where">Baked here every morning</span>
+          <h2 class="h1">Fresh from 8am, <em>gone by noon.</em></h2>
+          <p>Cardamom buns, croissants and banana bread, baked in small batches. When they're gone, they're gone.</p>
+          <div class="hrow"><a class="btn btn-primary" href="/menu/bakes">See the bakes ${i("arrow")}</a></div>
         </div></div>
       </div>
     </div>
-    <div class="in slides-bar">
-      <div class="status" id="heroStatus" aria-live="polite"><span>Checking today's hours…</span></div>
-      <div class="slides-ctl">
-        <button type="button" class="sl-btn" id="slPause" aria-label="Pause the slideshow">${i("pause")}</button>
-        <button type="button" class="sl-btn" id="slPrev" aria-label="Previous slide">${i("back")}</button>
-        <div class="sl-dots" id="slDots"><button type="button" aria-label="Show slide 1" aria-current="true"></button><button type="button" aria-label="Show slide 2"></button><button type="button" aria-label="Show slide 3"></button></div>
-        <button type="button" class="sl-btn" id="slNext" aria-label="Next slide">${i("arrow")}</button>
-      </div>
-    </div>
+    <div class="sl-dots" id="slDots"><button type="button" aria-label="Show slide 1" aria-current="true"></button><button type="button" aria-label="Show slide 2"></button><button type="button" aria-label="Show slide 3"></button></div>
   </section>
 
-  <!-- Moving ticker -->
-  <section class="marquee" aria-label="Today at Fieldfare">
+  <!-- Moving ticker: atmosphere only, no opening times (those live in the top bar) -->
+  <section class="marquee" aria-label="At Fieldfare">
     <div class="mq-track">
 ${[0, 1].map((n) => `      <ul${n ? ' aria-hidden="true"' : ""}>
-        <li>${i("wheat")}Fresh bakes from 8am</li><li>${i("cup")}Coffee roasted in London</li><li>${i("clock")}<span class="js-wait">Ready in about 15 minutes</span></li><li>${i("leaf")}A menu that follows the seasons</li><li>${i("bag")}Pickup only, pay when you collect</li><li>${i("paw")}Dogs welcome at the counter</li>
+        <li>${i("wheat")}Bread from down the road</li><li>${i("cup")}Coffee roasted in London</li><li>${i("chef")}Cooked to order</li><li>${i("leaf")}A menu that follows the seasons</li><li>${i("paw")}Dogs welcome at the counter</li>
       </ul>`).join("\n")}
     </div>
-  </section>
-
-  <!-- Icons with text, live where it can be -->
-  <section class="strip" aria-label="Good to know">
-    <ul class="in">
-      <li>${i("clock")}<span><b id="sWait">Ready in about 15 minutes</b><small id="sWaitSub">Cooked to order, or pick a later time</small></span></li>
-      <li>${i("bag")}<span><b id="sSlot">Finding the next pickup…</b><small>Any 15-minute time that's still open</small></span></li>
-      <li>${i("coin")}<span><b>Pay when you collect</b><small>Card or cash. Nothing is charged online</small></span></li>
-      <li>${i("leaf")}<span><b>Vegan and gluten-free</b><small>Marked on every dish</small></span></li>
-    </ul>
   </section>
 
   <!-- Menu sections -->
@@ -279,8 +261,8 @@ ${[0, 1].map((n) => `      <ul${n ? ' aria-hidden="true"' : ""}>
       <div class="row-head"><h2 id="visitTitle">Come and find us</h2><a class="link-arrow" href="/visit">Hours and directions ${i("arrow")}</a></div>
       <div class="why-grid">
         <div class="wcard"><span class="wic">${i("clock")}</span><h3 id="todayHours">Wednesday to Sunday, 8am to 3pm</h3><p id="todaySub">Online orders close 30 minutes before we do.</p></div>
-        <div class="wcard"><span class="wic">${i("pin")}</span><h3>Church Street, N16</h3><p>Ten minutes' walk from Stoke Newington station, five from Clissold Park.</p></div>
-        <div class="wcard"><span class="wic">${i("coin")}</span><h3>Pay when you collect</h3><p>Card or cash at the counter. Nothing is charged online.</p></div>
+        <div class="wcard"><span class="wic">${i("pin")}</span><h3>Church Street, N16</h3><p>Look for the long table in the window. Clissold Park is five minutes away.</p></div>
+        <div class="wcard"><span class="wic">${i("train")}</span><h3>Getting here</h3><p>Ten minutes' walk from Stoke Newington station, or the 73, 106 and 393 buses.</p></div>
       </div>
     </div>
   </section>

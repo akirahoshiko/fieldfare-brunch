@@ -589,3 +589,33 @@ html.motion .rv.seen{opacity:1;transform:none}
   .gallery{gap:10px;grid-auto-rows:150px}
   .gallery figcaption{font-size:14.5px;padding:5px 11px;left:8px;bottom:8px}
 }
+
+/* ---------- calmer: slideshow without a control bar, less space ---------- */
+.slides .sl-dots{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;background:rgba(18,26,34,.35);border-radius:99px;padding:2px 6px;backdrop-filter:blur(6px)}
+.slide{min-height:clamp(440px,calc(100svh - var(--head) - 38px - 56px),640px)}
+.slide-in{padding-block:56px 64px}
+.sec,.feat-sec{padding-block:80px}
+.menu-list{padding-top:56px}
+.faq{padding-top:0}
+.row-head{margin-bottom:30px}
+.pgrid{gap:44px 24px}
+.tiles{gap:20px}
+.feat,.iwt{gap:64px}
+.signup-in{padding-block:72px}
+.cta-in{padding-block:52px}
+.phead-in{padding-block:32px 56px}
+.phead.slim .phead-in{padding-block:28px 40px}
+.related{padding-block:48px 72px}
+.foot .fgrid{padding-block:56px 32px}
+
+@media (max-width:749px){
+  .sec,.feat-sec{padding-block:56px}
+  .faq{padding-top:0}
+  .menu-list{padding-top:40px}
+  .row-head{margin-bottom:22px}
+  .pgrid{gap:32px 12px}
+  .signup-in{padding-block:56px}
+  .cta-in{padding-block:44px}
+  .slide-in{padding-block:40px 60px}
+  .slides .sl-dots{bottom:14px}
+}
