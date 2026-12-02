@@ -46,7 +46,7 @@
   function featured() {
     var it = FF.ITEMS[FEATURED.id]; if (!it) { $("#feat").hidden = true; return; }
     $("#fImg").src = FEATURED.img; $("#fImg").alt = it.name;
-    $("#fTags").innerHTML = FF.tagHtml(it.tags, it.flag);
+    $("#fTags").innerHTML = FF.tagHtml(it.tags);
     $("#fName").textContent = it.name; $("#fPrice").textContent = gbp(it.price); $("#fDesc").textContent = it.desc;
     $("#fAll").innerHTML = "<b>Allergens:</b> contains " + esc(it.allergens) + ".";
     $("#fMore").href = "/menu/" + it.id;
