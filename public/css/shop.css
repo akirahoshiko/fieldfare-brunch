@@ -1066,3 +1066,89 @@ dialog.searchd::backdrop{background:rgba(14,12,10,.45)}
   .head-tools{gap:6px}
   .icon-btn{width:40px;height:40px}
 }
+
+/* ======================================================================
+   Natural images and one type scale. Photos sit straight on the page:
+   no frames, no shadows, no dark fades; text sits underneath.
+   Loaded last, so it settles every earlier variation.
+   ====================================================================== */
+:root{--r-img:12px;--r-lg:16px;--ph:#F1ECE2}
+body{font-variant-numeric:tabular-nums}
+
+/* one type scale */
+.phead h1,.pdp-info h1{font-size:clamp(32px,3.4vw,46px);line-height:1.08;letter-spacing:-.035em}
+.slide .banner-box h1,.slide .banner-box .h1{font-size:clamp(32px,3.4vw,46px);line-height:1.08}
+.row-head h2,.count-h,.iwt-tx h2,.feat-info h2,.why h2,.signup h2,.cta-band h2{font-size:clamp(24px,2.2vw,32px);line-height:1.15;letter-spacing:-.03em}
+.mcard-tx b,.wcard h3,.steps4 h3,.vcard h3,.vcard .h3{font-size:19px;line-height:1.3;letter-spacing:-.02em}
+.pc-title,.tile-tx b{font-size:15.5px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
+p,.lead,.phead-tx p,.iwt-tx>p,.wcard p,.steps4 p{line-height:1.6}
+.lead,.phead-tx p,.iwt-tx>p{font-size:16px}
+.eyebrow,.slide .banner-box .where{font-size:13px;font-weight:600;letter-spacing:.01em}
+
+/* headings and their side links share a baseline */
+.row-head{align-items:baseline}
+.row-head .link-arrow{font-size:14.5px}
+
+/* photos: no frames, shadows or borders, one radius, soft placeholder */
+.pc-media,.tile-media,.mcard-media,.feat-media,.iwt-media,.phead-media,.pdp-media,.gallery figure,.dimg{box-shadow:none!important;border:0!important;background:var(--ph)}
+.pc-media,.tile-media,.mcard-media,.gallery figure{border-radius:var(--r-img)}
+.feat-media,.iwt-media,.phead-media,.pdp-media{border-radius:var(--r-lg)}
+.pc-media img,.tile-media img,.mcard-media img,.feat-media img,.iwt-media img,.phead-media img,.pdp-media img,.gallery img{transition:transform .6s ease}
+.pcard:hover .pc-media img,.tile:hover .tile-media img,.mcard:hover .mcard-media img,.gallery figure:hover img{transform:scale(1.03)}
+
+/* dish cards: photo on the page, text underneath, + on the photo corner */
+.pcard,.pcard:hover{background:none;border-radius:0;padding:0;box-shadow:none;transform:none;gap:12px}
+.pc-media{aspect-ratio:1/1;position:relative}
+.pc-info{padding:0;gap:4px}
+.pc-row{padding-right:0;min-height:0;gap:4px 10px}
+.pc-row .price{color:var(--ink);font-size:15px}
+.pc-desc{font-size:13.5px;color:var(--mute)}
+.pcard:hover .pc-title a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.pc-add,.pcard .pc-add{position:absolute;right:10px;bottom:10px;top:auto;left:auto;width:40px;height:40px;z-index:2;box-shadow:0 2px 8px rgba(20,18,15,.18)}
+.badge{left:10px;top:10px;box-shadow:none;border-radius:6px}
+.pgrid{gap:36px 20px}
+
+/* menu tiles: photo, then name and details underneath */
+.tile,.tiles-sec .tiles>.tile:first-child{aspect-ratio:auto;background:none;color:var(--ink);overflow:visible;display:grid;gap:12px;align-content:start}
+.tile::after{display:none}
+.tile-media,.tiles-sec .tiles>.tile:first-child .tile-media{position:relative;inset:auto;aspect-ratio:4/5;overflow:hidden;display:block}
+.tile-tx,.tiles-sec .tiles>.tile:first-child .tile-tx{position:static;inset:auto;display:grid;gap:2px}
+.tile-tx b,.tiles-sec .tiles>.tile:first-child .tile-tx b{color:var(--ink);font-size:15.5px}
+.tile-tx small,.tiles-sec .tiles>.tile:first-child .tile-tx small{color:var(--mute);font-size:13px}
+.tile-go{display:none!important}
+.tile-tx b,.tiles-sec .tiles>.tile:first-child .tile-tx b{display:flex;align-items:center;gap:6px}
+.tile-tx b svg.i{display:inline-block!important;width:16px;height:16px;transition:transform .2s}
+.tile:hover .tile-tx b svg.i{transform:translateX(3px)}
+.tile:hover .tile-tx b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.tiles,.tiles.four{gap:28px 20px}
+
+/* menu cards on /menu */
+.mcard{gap:14px}
+.mcard-media,.mtiles>.mcard:nth-child(-n+2) .mcard-media{aspect-ratio:3/2}
+
+/* feature photos: portrait, no lift */
+.feat-media{aspect-ratio:4/5;max-height:520px}
+.iwt-media{aspect-ratio:4/5}
+.phead-media{aspect-ratio:4/3}
+.pdp-media{aspect-ratio:1/1}
+.live-badge{box-shadow:none}
+
+/* gallery: even gutters, captions sit below the corner, not floating */
+.gallery{gap:12px}
+.gallery figcaption{background:rgba(255,255,255,.92);box-shadow:none;left:10px;bottom:10px}
+
+/* quick-add pop-up and cart thumbnails share the radius */
+.lines img,.cartp-dish img,.search-list img{border-radius:8px}
+
+@media (max-width:980px){
+  .feat-media,.iwt-media{aspect-ratio:4/3;max-height:none}
+}
+@media (max-width:749px){
+  .pgrid{gap:28px 12px}
+  .tiles,.tiles.four{gap:22px 12px}
+  .pc-add,.pcard .pc-add{width:36px;height:36px}
+}
+
+/* a title with a small label above it: its side link lines up with the title, not the label */
+.row-head:has(> div){align-items:flex-end}
+.row-head:has(> div) > .link-arrow{padding-bottom:4px}

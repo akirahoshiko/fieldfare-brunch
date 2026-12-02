@@ -62,13 +62,14 @@
     o = o || {};
     var sold = !!FF.SOLD[it.id], url = "/menu/" + it.id, choose = it.options.length > 0;
     var badge = sold ? '<span class="badge out">Sold out</span>' : it.flag ? '<span class="badge' + (it.flag === "New" ? " new" : "") + '">' + esc(it.flag) + "</span>" : "";
+    var add = sold ? '<button class="pc-add" type="button" disabled aria-label="' + esc(it.name) + ' is sold out for today">' + ic("x") + "</button>"
+      : '<button class="pc-add" type="button" data-add="' + it.id + '" aria-label="' + (choose ? "Choose options for " : "Add to order: ") + esc(it.name) + '" title="' + (choose ? "Choose options" : "Add to order") + '">' + ic("plus") + "</button>";
+    // The + sits on the photo's corner, like a shop's quick-add button; name, price and labels sit underneath.
     return '<article class="pcard' + (sold ? " is-sold" : "") + '" data-tags="' + esc(it.tags.join("|")) + '">' +
-      '<div class="pc-media"><img src="' + (o.img || it.img) + '" alt="" loading="lazy" width="600" height="600">' + badge + "</div>" +
+      '<div class="pc-media"><img src="' + (o.img || it.img) + '" alt="" loading="lazy" width="600" height="600">' + badge + add + "</div>" +
       '<div class="pc-info"><h3 class="pc-title"><a href="' + url + '">' + esc(it.name) + "</a></h3>" +
       '<p class="pc-desc">' + esc(it.desc) + "</p>" +
       '<div class="pc-row"><span class="price">' + gbp(it.price) + "</span>" + (it.tags.length ? '<span class="pc-tags">' + it.tags.map(esc).join(" · ") + "</span>" : "") + "</div></div>" +
-      (sold ? '<button class="pc-add" type="button" disabled aria-label="' + esc(it.name) + ' is sold out for today">' + ic("x") + "</button>"
-        : '<button class="pc-add" type="button" data-add="' + it.id + '" aria-label="' + (choose ? "Choose options for " : "Add to order: ") + esc(it.name) + '" title="' + (choose ? "Choose options" : "Add to order") + '">' + ic("plus") + "</button>") +
       "</article>";
   };
 
