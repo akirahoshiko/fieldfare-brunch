@@ -1152,3 +1152,12 @@ p,.lead,.phead-tx p,.iwt-tx>p,.wcard p,.steps4 p{line-height:1.6}
 /* a title with a small label above it: its side link lines up with the title, not the label */
 .row-head:has(> div){align-items:flex-end}
 .row-head:has(> div) > .link-arrow{padding-bottom:4px}
+
+/* dish cards: name and price on one line, one small diet label, no description */
+.pc-info{gap:3px}
+.pc-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pc-head .pc-title{min-width:0}
+.pc-head .price{flex:none;font-size:15px;font-weight:600;color:var(--ink)}
+.pc-tags{margin:0;font-size:12.5px;font-weight:500;color:var(--mute)}
+.pc-desc,.pc-row{display:none}
+@media (max-width:749px){.pc-head{flex-direction:column;gap:2px}.pc-head .price{font-size:14.5px}}

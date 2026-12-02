@@ -67,9 +67,8 @@
     // The + sits on the photo's corner, like a shop's quick-add button; name, price and labels sit underneath.
     return '<article class="pcard' + (sold ? " is-sold" : "") + '" data-tags="' + esc(it.tags.join("|")) + '">' +
       '<div class="pc-media"><img src="' + (o.img || it.img) + '" alt="" loading="lazy" width="600" height="600">' + badge + add + "</div>" +
-      '<div class="pc-info"><h3 class="pc-title"><a href="' + url + '">' + esc(it.name) + "</a></h3>" +
-      '<p class="pc-desc">' + esc(it.desc) + "</p>" +
-      '<div class="pc-row"><span class="price">' + gbp(it.price) + "</span>" + (it.tags.length ? '<span class="pc-tags">' + it.tags.map(esc).join(" · ") + "</span>" : "") + "</div></div>" +
+      '<div class="pc-info"><div class="pc-head"><h3 class="pc-title"><a href="' + url + '">' + esc(it.name) + '</a></h3><span class="price">' + gbp(it.price) + "</span></div>" +
+      (it.tags.length ? '<p class="pc-tags">' + it.tags.map(esc).join(" · ") + "</p>" : "") + "</div>" +
       "</article>";
   };
 

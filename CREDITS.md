@@ -65,3 +65,22 @@ All photos are from Unsplash and used under the [Unsplash License](https://unspl
 | wa-cover.jpg | [unsplash.com/photos/U9KvS-fLDwo](https://unsplash.com/photos/U9KvS-fLDwo) | Emmanuel M |
 | mx-cover.jpg | [unsplash.com/photos/w9LdceJSEu8](https://unsplash.com/photos/w9LdceJSEu8) | Hybrid Storytellers |
 | as-cover.jpg | [unsplash.com/photos/kCkv2HTm3Y8](https://unsplash.com/photos/kCkv2HTm3Y8) | Cecelia Chang |
+
+Replaced 2 December 2026 with professional photos from [Pexels](https://www.pexels.com) (Pexels License, free for commercial use). These rows replace any earlier row for the same file.
+
+| File | Photo | Photographer |
+|---|---|---|
+| jollof.jpg | [pexels.com/photo/40262791](https://www.pexels.com/photo/40262791/) | DiscountedChef |
+| suya.jpg | [pexels.com/photo/13065189](https://www.pexels.com/photo/13065189/) | Marvin Sacdalan |
+| dodo.jpg | [pexels.com/photo/27556971](https://www.pexels.com/photo/27556971/) | Snappr |
+| puffpuff.jpg | [pexels.com/photo/13915068](https://www.pexels.com/photo/13915068/) | Keesha's Kitchen (keeshaskitchen.com) |
+| wa-cover.jpg | [pexels.com/photo/13994299](https://www.pexels.com/photo/13994299/) | Keesha's Kitchen (keeshaskitchen.com) |
+| katsu.jpg | [pexels.com/photo/31313476](https://www.pexels.com/photo/31313476/) | Alex Gonzo |
+| bacon.jpg | [pexels.com/photo/4110365](https://www.pexels.com/photo/4110365/) | Polina Tankilevitch |
+| chai.jpg | [pexels.com/photo/5947062](https://www.pexels.com/photo/5947062/) | Charlotte May |
+| stickyrice.jpg | [pexels.com/photo/19856579](https://www.pexels.com/photo/19856579/) | Markus Winkler |
+| chilaquiles.jpg | [pexels.com/photo/37074229](https://www.pexels.com/photo/37074229/) | Iván Hernández-Cuevas |
+| tacos.jpg | [pexels.com/photo/5840312](https://www.pexels.com/photo/5840312/) | Roman Odintsov |
+| royale.jpg | [pexels.com/photo/13927333](https://www.pexels.com/photo/13927333/) | Captured by Augustine |
+| as-cover.jpg | [pexels.com/photo/8999080](https://www.pexels.com/photo/8999080/) | makafood |
+| drinks-cover.jpg | [pexels.com/photo/4443492](https://www.pexels.com/photo/4443492/) | Polina Tankilevitch |

@@ -31,7 +31,7 @@ export const OPTIONS: Record<string, OptionGroup> = {
 export const MENU: MenuSection[] = [
   { id: "brunch", name: "Brunch", when: "Served until 2:30pm", cover: "/img/toast.jpg", blurb: "Eggs, good bread and a few plates that take a little longer.", items: [
     { id: "turkish-eggs", name: "Turkish eggs", price: 1200, img: "/img/shak3.jpg", desc: "Poached eggs, whipped garlic yoghurt, chilli butter and toasted rye.", tags: ["Vegetarian", "Spicy"], flag: "House favourite", allergens: "eggs, milk, gluten", options: ["bread", "extras"] },
-    { id: "eggs-royale", name: "Eggs royale", price: 1350, img: "/img/table.jpg", desc: "Smoked salmon and hollandaise on a toasted English muffin.", tags: [], allergens: "eggs, fish, milk, gluten", options: ["extras"] },
+    { id: "eggs-royale", name: "Eggs royale", price: 1350, img: "/img/royale.jpg", desc: "Smoked salmon and hollandaise on a toasted English muffin.", tags: [], allergens: "eggs, fish, milk, gluten", options: ["extras"] },
     { id: "shakshuka", name: "Shakshuka", price: 1250, img: "/img/shak2.jpg", desc: "Eggs baked in peppers and tomato, with feta and warm flatbread.", tags: ["Vegetarian", "Spicy"], allergens: "eggs, milk, gluten", options: ["extras"] },
     { id: "avocado-toast", name: "Avocado toast", price: 1100, img: "/img/avotoast.jpg", desc: "Smashed avocado, cherry tomatoes, chives, lemon and chilli flakes.", tags: ["Vegan"], allergens: "gluten (unless you choose gluten-free bread)", options: ["bread", "extras"] },
     { id: "pancakes", name: "Buttermilk pancakes", price: 1150, img: "/img/pancake2.jpg", desc: "Raspberries, blueberries, maple syrup and crème fraîche.", tags: ["Vegetarian"], allergens: "eggs, milk, gluten", options: ["extras"] },
@@ -44,7 +44,7 @@ export const MENU: MenuSection[] = [
   { id: "west-african", name: "West African", when: "Served all day", cover: "/img/wa-cover.jpg", blurb: "Jollof rice, plantain, akara and suya, with the spice level up to you.", items: [
     { id: "jollof-rice", name: "Jollof rice and chicken", price: 1350, img: "/img/jollof.jpg", desc: "Smoky tomato jollof rice with grilled chicken and pepper skewers.", tags: [], flag: "New", allergens: "none of the 14 main allergens", options: ["spice"] },
     { id: "akara", name: "Akara and pepper sauce", price: 850, img: "/img/akara.jpg", desc: "Crispy black-eyed bean fritters with a scotch bonnet pepper sauce.", tags: ["Vegan", "Spicy"], allergens: "none of the 14 main allergens", options: ["spice"] },
-    { id: "suya", name: "Suya plate", price: 1400, img: "/img/suya.jpg", desc: "Grilled beef skewers in peanut spice, with sliced onion, tomato and extra yaji.", tags: ["Spicy"], allergens: "peanuts", options: ["spice"] },
+    { id: "suya", name: "Suya plate", price: 1400, img: "/img/suya.jpg", desc: "Spiced grilled beef with spring onion and extra yaji on the side.", tags: ["Spicy"], allergens: "peanuts", options: ["spice"] },
     { id: "dodo", name: "Dodo", price: 600, img: "/img/dodo.jpg", desc: "Sweet fried ripe plantain with a fresh pepper and tomato salsa.", tags: ["Vegan", "Gluten-free"], allergens: "none of the 14 main allergens", options: ["spice"] },
     { id: "puff-puff", name: "Puff-puff", price: 550, img: "/img/puffpuff.jpg", desc: "Six warm fried dough balls, dusted with sugar.", tags: ["Vegetarian"], allergens: "gluten", options: [] },
   ] },
@@ -80,7 +80,7 @@ export const MENU: MenuSection[] = [
     { id: "iced-latte", name: "Iced latte", price: 400, img: "/img/iced2.jpg", desc: "A double shot poured over ice and cold milk.", tags: [], allergens: "milk (unless you choose oat or soy)", options: ["milk", "coffee"] },
     { id: "cold-brew", name: "Cold brew", price: 380, img: "/img/iced.jpg", desc: "Steeped for 18 hours and served over ice.", tags: ["Vegan"], allergens: "none of the 14 main allergens", options: ["milk"] },
   ] },
-  { id: "drinks", name: "Other drinks", when: "Juice, tea and more", cover: "/img/terrace.jpg", blurb: "Fresh juice, matcha, chai, smoothies, zobo, mango lassi and horchata.", items: [
+  { id: "drinks", name: "Other drinks", when: "Juice, tea and more", cover: "/img/drinks-cover.jpg", blurb: "Fresh juice, matcha, chai, smoothies, zobo, mango lassi and horchata.", items: [
     { id: "orange-juice", name: "Fresh orange juice", price: 400, img: "/img/oj.jpg", desc: "Squeezed fresh every morning.", tags: ["Vegan", "Gluten-free"], allergens: "none of the 14 main allergens", options: ["size"] },
     { id: "matcha", name: "Matcha latte", price: 420, img: "/img/matcha.jpg", desc: "Stone-ground matcha, served hot or iced.", tags: ["Vegetarian"], allergens: "milk (unless you choose oat or soy)", options: ["milk"] },
     { id: "smoothie", name: "Berry smoothie", price: 550, img: "/img/smoothie.jpg", desc: "Blackberry, banana and oat milk, topped with mint.", tags: ["Vegan"], allergens: "oats", options: ["size"] },
