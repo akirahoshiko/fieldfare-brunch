@@ -1,6 +1,6 @@
 /* Layout: a calm, real-restaurant home page. Sticky header, photo hero that fits one screen, short info strip, tabbed menu (each section its own screen), how ordering works, about, visit us, footer. Order flow: dish pop-up, order panel, details, confirmation. */
 :root{
-  --green:#2B1B14; --green2:#4A2C1F; --leaf:#F6C9A8; --gold:#C9441B; --gold2:#FFB547; --cream:#FFF8F0; --card:#FFFFFF; --ink:#2A1D17; --mute:#6B5B53; --line:#F0E3D6; --sage:#FDEBDD; --red:#9A3B2C;
+  --green:#14120F; --green2:#2A2620; --leaf:#E3C27A; --gold:#C9A24A; --gold2:#E3C27A; --cream:#FFFFFF; --card:#FFFFFF; --ink:#1A1814; --mute:#66615A; --line:#EEE8DC; --sage:#FAF4E6; --gold-text:#8A6A1E; --red:#9A3B2C;
   --serif:"Fraunces",Georgia,"Times New Roman",serif; --script:"Caveat","Segoe Script",cursive; --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
   --head:72px;
   color-scheme:light;

@@ -39,7 +39,7 @@ function head({ title, desc, path, preload }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title>
 <meta name="description" content="${desc}">
-<meta name="theme-color" content="#C9441B">
+<meta name="theme-color" content="#14120F">
 <link rel="canonical" href="${SITE}${path}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fieldfare">
