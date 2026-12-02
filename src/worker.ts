@@ -1,5 +1,30 @@
 import { Pass } from "./pass";
-import { findItem, type MenuItem } from "./menu";
+import { findItem, MENU, type MenuItem, type MenuSection } from "./menu";
+
+/** Fills the shared menu-section page with one section's title, description and link preview. */
+function sectionPage(page: Response, sec: MenuSection, site: string): Response {
+  const url = `${site}/menu/${sec.id}`;
+  const title = `${sec.name} · Menu · Fieldfare`;
+  const desc = `${sec.blurb} ${sec.items.length} dishes, ${sec.when.toLowerCase()}. Order online for pickup from Fieldfare in Stoke Newington.`;
+  const set = (v: string) => ({ element(el: Element) { el.setAttribute("content", v); } });
+  const res = new HTMLRewriter()
+    .on("title", { element(el) { el.setInnerContent(title); } })
+    .on('meta[name="description"]', set(desc))
+    .on('meta[property="og:title"]', set(title))
+    .on('meta[property="og:description"]', set(desc))
+    .on('meta[property="og:url"]', set(url))
+    .on('meta[property="og:image"]', set(site + sec.cover))
+    .on('link[rel="canonical"]', { element(el) { el.setAttribute("href", url); } })
+    .on("#sName", { element(el) { el.setInnerContent(sec.name); } })
+    .on("#sCrumb", { element(el) { el.setInnerContent(sec.name); } })
+    .on("#sWhen", { element(el) { el.setInnerContent(sec.when); } })
+    .on("#sBlurb", { element(el) { el.setInnerContent(sec.blurb); } })
+    .on("#sImg", { element(el) { el.setAttribute("src", sec.cover); } })
+    .transform(page);
+  const headers = new Headers(res.headers);
+  headers.set("cache-control", "public, max-age=300");
+  return new Response(res.body, { status: 200, headers });
+}
 export { Pass };
 
 
@@ -99,6 +124,12 @@ export default {
     if (p === "/menu/") return Response.redirect(new URL("/menu", url).toString(), 301);
     const dishMatch = p.match(/^\/menu\/([a-z0-9-]{2,40})\/?$/);
     if (dishMatch) {
+      // A menu section (/menu/brunch) has its own page; anything else is a dish.
+      const section = MENU.find((s) => s.id === dishMatch[1]);
+      if (section) {
+        const page = await env.ASSETS.fetch(new Request(new URL("/section", url), { headers: req.headers }));
+        return sectionPage(page, section, env.SITE_URL || url.origin);
+      }
       const item = findItem(dishMatch[1]);
       if (!item) return env.ASSETS.fetch(new Request(new URL("/__no-such-dish", url), req));
       const page = await env.ASSETS.fetch(new Request(new URL("/dish", url), { headers: req.headers }));

@@ -1,4 +1,4 @@
-/* Page sections shared by the home, menu, order-ahead, about and visit pages.
+/* Page sections shared by the home, menu, menu-section, order-ahead, about and visit pages.
    Each part only runs when its section is on the page. The order itself lives in shop.js. */
 (function () {
   "use strict";
@@ -6,7 +6,9 @@
   var FEATURED = { id: "turkish-eggs", img: "/img/shak1.jpg" };
 
   FF.fail(function () {
-    if ($("#catalog")) $("#catalog").innerHTML = '<div class="notice err">' + ic("alert") + '<span>We couldn\'t load the menu just now. Please check your connection and <a href="" style="text-decoration:underline">try again</a>.</span></div>';
+    var msg = '<div class="notice err">' + ic("alert") + '<span>We couldn\'t load the menu just now. Please check your connection and <a href="" style="text-decoration:underline">try again</a>.</span></div>';
+    if ($("#menuTiles")) $("#menuTiles").innerHTML = msg;
+    if ($("#secGrid")) $("#secGrid").innerHTML = msg;
     if ($("#heroStatus")) $("#heroStatus").innerHTML = '<span>Opening hours are on our <a href="/visit" style="text-decoration:underline">Visit page</a>.</span>';
     if ($("#feat")) $("#feat").hidden = true;
   });
@@ -18,13 +20,11 @@
     if ($("#hours")) hoursList(st);
     if ($("#lastOrder")) $("#lastOrder").textContent = st.lastOrderNote;
     if ($("#todayHours")) todayHours(st);
-    if ($("#tiles")) tiles(d.menu);
+    if ($("#tiles")) $("#tiles").innerHTML = d.menu.map(tile).join("");
     if ($("#feat")) featured();
-    if ($("#catalog")) {
-      catalog(d.menu);
-      $("#menuNotice").innerHTML = st.paused ? '<div class="notice" style="margin-bottom:20px">' + ic("alert") + "<span>" + esc(st.label) + " You can still look through the menu.</span></div>" : "";
-      if (location.hash.length > 1) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 60); }
-    }
+    if ($("#menuNotice")) $("#menuNotice").innerHTML = st.paused ? '<div class="notice" style="margin-bottom:24px">' + ic("alert") + "<span>" + esc(st.label) + " You can still look through the menu.</span></div>" : "";
+    if ($("#menuTiles")) menuTiles(d.menu);
+    if ($("#secGrid")) sectionPage(d.menu);
     if ($("#bandSlots") || $("#sSlot")) quickSlots();
   });
 
@@ -48,11 +48,28 @@
     $("#todaySub").textContent = st.paused ? st.label : st.asapOpen ? "Open now. Food ready in about " + st.waitMin + " minutes." : st.label;
   }
 
-  /* ---------- menu sections as collection tiles ---------- */
-  function tiles(menu) {
-    $("#tiles").innerHTML = menu.map(function (s) {
-      return '<a class="tile" href="/menu#sec-' + s.id + '"><span class="tile-media"><img src="' + s.cover + '" alt="" loading="lazy" width="600" height="800"></span><span class="tile-tx"><b>' + esc(s.name) + ic("arrow") + "</b><small>" + s.items.length + " dishes · " + esc(s.when) + "</small></span></a>";
+  /* ---------- menu sections ---------- */
+  function tile(s) {
+    return '<a class="tile" href="/menu/' + s.id + '"><span class="tile-media"><img src="' + s.cover + '" alt="" loading="lazy" width="600" height="800"></span><span class="tile-tx"><b>' + esc(s.name) + ic("arrow") + "</b><small>" + s.items.length + " dishes · " + esc(s.when) + "</small></span></a>";
+  }
+  // The Menu page: one large card per menu.
+  function menuTiles(menu) {
+    $("#menuTiles").innerHTML = menu.map(function (s) {
+      var open = s.items.filter(function (it) { return !FF.SOLD[it.id]; }).length;
+      return '<a class="mcard" href="/menu/' + s.id + '"><span class="mcard-media"><img src="' + s.cover + '" alt="" loading="lazy" width="800" height="600"></span><span class="mcard-tx"><small>' + esc(s.when) + " · " + open + (open === 1 ? " dish" : " dishes") + "</small><b>" + esc(s.name) + "</b><span>" + esc(s.blurb) + '</span><em>View the menu ' + ic("arrow") + "</em></span></a>";
     }).join("");
+  }
+  // A menu section page, e.g. /menu/brunch.
+  function sectionPage(menu) {
+    var id = (location.pathname.split("/")[2] || "").toLowerCase();
+    var sec = menu.filter(function (s) { return s.id === id; })[0];
+    if (!sec) { $("#main").innerHTML = '<div class="in missing"><h1>We couldn\'t find that menu</h1><p class="lead">Everything we\'re cooking today is on the menu page.</p><a class="btn btn-dark" href="/menu">See the menu</a></div>'; return; }
+    document.title = sec.name + " · Menu · Fieldfare";
+    $("#sCrumb").textContent = sec.name; $("#sName").textContent = sec.name; $("#sWhen").textContent = sec.when; $("#sBlurb").textContent = sec.blurb;
+    var im = $("#sImg"); im.src = sec.cover; im.alt = "";
+    $("#sCount").textContent = sec.items.length + " dishes";
+    $("#secGrid").innerHTML = sec.items.map(function (it) { return FF.card(it); }).join("");
+    $("#moreTiles").innerHTML = menu.filter(function (s) { return s !== sec; }).map(tile).join("");
   }
 
   /* ---------- featured dish with its options right on the page ---------- */
@@ -64,48 +81,6 @@
     $("#fAll").innerHTML = "<b>Allergens:</b> contains " + esc(it.allergens) + ".";
     $("#fMore").href = "/menu/" + it.id;
     FF.mountBuy($("#fBuy"), it, "f");
-  }
-
-  /* ---------- the full menu: section tabs, diet filter, product grid ---------- */
-  var diet = "all";
-  function catalog(menu) {
-    $("#jump").innerHTML = menu.map(function (s) { return '<a class="jump" href="#sec-' + s.id + '">' + esc(s.name) + "</a>"; }).join("");
-    $("#catalog").innerHTML = menu.map(function (s) {
-      return '<section class="msec" id="sec-' + s.id + '" aria-labelledby="h-' + s.id + '"><header class="msec-head"><h2 id="h-' + s.id + '">' + esc(s.name) + '</h2><p><b>' + esc(s.when) + "</b> " + esc(s.blurb) + '</p></header><div class="pgrid">' + s.items.map(function (it) { return FF.card(it); }).join("") + "</div></section>";
-    }).join("") + '<div class="nomatch" id="noMatch" hidden>No dishes match that filter today. <button type="button" class="link-btn" data-diet="all">Show everything</button></div>';
-    applyDiet();
-    spy();
-  }
-  function matches(tags) {
-    if (diet === "all") return true;
-    return tags.indexOf(diet) >= 0 || (diet === "Vegetarian" && tags.indexOf("Vegan") >= 0);
-  }
-  function applyDiet() {
-    var shown = 0;
-    $$(".msec").forEach(function (sec) {
-      var n = 0;
-      $$(".pcard", sec).forEach(function (c) { var ok = matches(c.dataset.tags ? c.dataset.tags.split("|") : []); c.hidden = !ok; if (ok) n++; });
-      sec.hidden = n === 0; shown += n;
-    });
-    $$(".chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c.dataset.diet === diet)); });
-    $("#noMatch").hidden = shown > 0;
-    $("#mCount").textContent = shown + (shown === 1 ? " dish" : " dishes") + (diet === "all" ? "" : ", " + diet.toLowerCase());
-  }
-  document.addEventListener("click", function (e) {
-    var c = e.target.closest("[data-diet]"); if (!c || !$("#catalog")) return;
-    diet = c.dataset.diet; applyDiet();
-    if (c.classList.contains("link-btn")) $("#menu").scrollIntoView({ behavior: "smooth" });
-  });
-  function spy() {
-    if (!("IntersectionObserver" in window)) return;
-    var jumps = $$(".jump");
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        jumps.forEach(function (a) { var on = a.getAttribute("href") === "#" + e.target.id; a.classList.toggle("on", on); if (on) a.scrollIntoView({ block: "nearest", inline: "nearest" }); });
-      });
-    }, { rootMargin: "-30% 0px -60% 0px" });
-    $$(".msec").forEach(function (s) { io.observe(s); });
   }
 
   /* ---------- quick pickup times ---------- */

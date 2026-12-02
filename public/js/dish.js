@@ -18,7 +18,7 @@
     if (!it) { missing(); return; }
     var sec = FF.SECTION_OF[id];
     document.title = it.name + " · Fieldfare";
-    $("#crSec").textContent = sec.name; $("#crSec").href = "/menu#sec-" + sec.id;
+    $("#crSec").textContent = sec.name; $("#crSec").href = "/menu/" + sec.id;
     $("#crName").textContent = it.name;
     var im = $("#pImg"); im.src = it.img; im.alt = it.name;
     $("#pTags").innerHTML = FF.tagHtml(it.tags, it.flag);

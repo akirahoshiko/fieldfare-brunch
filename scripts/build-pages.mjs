@@ -286,24 +286,44 @@ pages["menu.html"] = head({ title: "Menu · Fieldfare", desc: "Brunch, sides, fr
       <div class="phead-tx">
         <nav class="crumbs" aria-label="You are here"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Menu</span></nav>
         <h1>Our menu</h1>
-        <p>Everything is cooked to order. Tap a dish to see everything about it, or add it straight to your order and pay when you collect.</p>
+        <p>Everything is cooked to order. Choose a menu to see its dishes, then add what you like and pay when you collect.</p>
       </div>
     </div>
   </section>
-  <section class="in menu-sec" id="menu" aria-label="All dishes">
+  <section class="in sec menu-list" id="menu" aria-label="Our menus">
     <div id="menuNotice"></div>
-    <div class="toolbar">
-      <nav class="jumps" id="jump" aria-label="Menu sections"></nav>
-      <div class="filters" role="group" aria-label="Show only">
-        <button type="button" class="chip" data-diet="all" aria-pressed="true">All</button>
-        <button type="button" class="chip" data-diet="Vegetarian" aria-pressed="false">Vegetarian</button>
-        <button type="button" class="chip" data-diet="Vegan" aria-pressed="false">Vegan</button>
-        <button type="button" class="chip" data-diet="Gluten-free" aria-pressed="false">Gluten-free</button>
-        <span class="mcount" id="mCount" aria-live="polite"></span>
-      </div>
-    </div>
-    <div id="catalog"><div class="pgrid"><div class="skeleton tall"></div><div class="skeleton tall"></div><div class="skeleton tall"></div><div class="skeleton tall"></div></div></div>
+    <div class="mtiles" id="menuTiles"><div class="skeleton tall"></div><div class="skeleton tall"></div><div class="skeleton tall"></div></div>
     <p class="allergy">Allergies? Every dish lists its allergens, and you can add a note to your order. If you have a severe allergy, please talk to us at the counter before ordering.</p>
+  </section>
+${ctaBand("Not sure when you'll be hungry?", "Pick any 15-minute pickup time, today or our next opening day.", "/pickup", "Choose a pickup time")}
+</main>
+` + footer + scripts(["home.js"]);
+
+// One page per menu section (Brunch, Sides, Bakes, Coffee, Other drinks), served at /menu/<section>.
+pages["section.html"] = head({ title: "Menu · Fieldfare", desc: "A menu from Fieldfare in Stoke Newington. Order online for pickup and pay when you collect.", path: "/menu" }) + header("/menu") + `
+<main id="main">
+  <section class="phead has-img">
+    <div class="in phead-in">
+      <div class="phead-tx">
+        <nav class="crumbs" aria-label="You are here"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/menu">Menu</a><span aria-hidden="true">/</span><span aria-current="page" id="sCrumb"></span></nav>
+        <span class="eyebrow" id="sWhen"></span>
+        <h1 id="sName">Menu</h1>
+        <p id="sBlurb"></p>
+      </div>
+      <figure class="phead-media"><img id="sImg" alt="" width="900" height="700" fetchpriority="high"></figure>
+    </div>
+  </section>
+  <section class="in sec" aria-labelledby="sCount">
+    <div id="menuNotice"></div>
+    <div class="row-head"><h2 class="count-h" id="sCount">Dishes</h2><a class="link-arrow" href="/menu">All menus ${i("arrow")}</a></div>
+    <div class="pgrid" id="secGrid"><div class="skeleton tall"></div><div class="skeleton tall"></div><div class="skeleton tall"></div><div class="skeleton tall"></div></div>
+    <p class="allergy">Allergies? Every dish lists its allergens, and you can add a note to your order. If you have a severe allergy, please talk to us at the counter before ordering.</p>
+  </section>
+  <section class="more-menus" aria-labelledby="moreTitle">
+    <div class="in sec">
+      <div class="row-head"><h2 id="moreTitle">More from the menu</h2></div>
+      <div class="tiles four" id="moreTiles"></div>
+    </div>
   </section>
 ${ctaBand("Not sure when you'll be hungry?", "Pick any 15-minute pickup time, today or our next opening day.", "/pickup", "Choose a pickup time")}
 </main>
