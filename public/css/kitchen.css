@@ -2,7 +2,7 @@
 :root{
   --bg:#0E1411; --panel:#141B17; --card:#1C2420; --line:#26302B; --fg:#ECF0ED; --mute:#9AA49E;
   --ok:#4CB27B; --warn:#E9C46A; --late:#E0675C; --gold:#E9C46A; --green:#16301F;
-  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}

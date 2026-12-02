@@ -7,3 +7,6 @@ node_modules/
 .DS_Store
 automation/local.json
 automation/local/
+
+# portfolio screenshots (for uploading, not part of the site)
+screenshots/
