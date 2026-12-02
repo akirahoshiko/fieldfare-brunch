@@ -290,6 +290,25 @@
       .catch(function () { msg.textContent = "No connection. Please try again."; });
   });
 
+  /* ---------- soft fade-up as sections scroll into view ---------- */
+  var REVEAL = ".row-head,.tile,.mcard,.pcard,.wcard,.iwt-media,.iwt-tx,.feat-media,.feat-info,.steps4 li,.gallery figure,.vcard,.qa,.phead-tx,.phead-media,.cta-in,.signup-in,.strip li";
+  var calm = !("IntersectionObserver" in window) || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var rio = calm ? null : new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("seen"); rio.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  FF.reveal = function () {
+    if (calm) return;
+    $$(REVEAL).forEach(function (el) {
+      if (el.classList.contains("rv") || el.closest("dialog")) return;
+      // Stagger cards that sit side by side.
+      var sib = [].slice.call(el.parentElement.children).indexOf(el);
+      el.style.transitionDelay = Math.min(sib % 4, 3) * 70 + "ms";
+      el.classList.add("rv"); rio.observe(el);
+    });
+  };
+  document.documentElement.classList.toggle("motion", !calm);
+  FF.reveal();
+
   /* ---------- phone menu ---------- */
   var navd = $("#navd");
   if (navd) {

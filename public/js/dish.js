@@ -39,5 +39,6 @@
     d.menu.forEach(function (s) { if (s !== sec) s.items.forEach(function (x) { if (!FF.SOLD[x.id]) pool.push(x); }); });
     var pick = pool.slice(0, 4);
     if (pick.length) { $("#relGrid").innerHTML = pick.map(function (x) { return FF.card(x); }).join(""); $("#related").hidden = false; }
+    FF.reveal();
   });
 })();

@@ -137,7 +137,7 @@ const ctaBand = (title, text, href, label) => `
   <section class="cta-band">
     <div class="in cta-in">
       <div><h2>${title}</h2><p>${text}</p></div>
-      <a class="btn btn-primary" href="${href}">${label} ${i("arrow")}</a>
+      <a class="btn btn-dark" href="${href}">${label} ${i("arrow")}</a>
     </div>
   </section>`;
 
@@ -208,6 +208,15 @@ pages["index.html"] = head({ title: "Fieldfare · Brunch in Stoke Newington", de
     </div>
   </section>
 
+  <!-- Moving ticker -->
+  <section class="marquee" aria-label="Today at Fieldfare">
+    <div class="mq-track">
+${[0, 1].map((n) => `      <ul${n ? ' aria-hidden="true"' : ""}>
+        <li>${i("wheat")}Fresh bakes from 8am</li><li>${i("cup")}Coffee roasted in London</li><li>${i("clock")}<span class="js-wait">Ready in about 15 minutes</span></li><li>${i("leaf")}A menu that follows the seasons</li><li>${i("bag")}Pickup only, pay when you collect</li><li>${i("paw")}Dogs welcome at the counter</li>
+      </ul>`).join("\n")}
+    </div>
+  </section>
+
   <!-- Icons with text, live where it can be -->
   <section class="strip" aria-label="Good to know">
     <ul class="in">
@@ -273,6 +282,18 @@ pages["index.html"] = head({ title: "Fieldfare · Brunch in Stoke Newington", de
         <div class="wcard"><span class="wic">${i("pin")}</span><h3>Church Street, N16</h3><p>Ten minutes' walk from Stoke Newington station, five from Clissold Park.</p></div>
         <div class="wcard"><span class="wic">${i("coin")}</span><h3>Pay when you collect</h3><p>Card or cash at the counter. Nothing is charged online.</p></div>
       </div>
+    </div>
+  </section>
+
+  <!-- Photo gallery -->
+  <section class="in sec gallery-sec" aria-labelledby="galTitle">
+    <div class="row-head"><div><span class="eyebrow">On Church Street</span><h2 id="galTitle">Mornings at <em>Fieldfare</em></h2></div><a class="link-arrow" href="/about">Meet the team ${i("arrow")}</a></div>
+    <div class="gallery">
+      <figure class="g1"><img src="/img/baristas.jpg" alt="Two of our team laughing behind the counter" loading="lazy" width="900" height="900"><figcaption>The morning crew, from 7:30am</figcaption></figure>
+      <figure class="g2"><img src="/img/pour.jpg" alt="Milk being poured into a flat white" loading="lazy" width="600" height="600"><figcaption>Always a double shot</figcaption></figure>
+      <figure class="g3"><img src="/img/granola.jpg" alt="A granola bowl with yoghurt and blackberries" loading="lazy" width="600" height="600"><figcaption>Our own granola</figcaption></figure>
+      <figure class="g4"><img src="/img/sandwich.jpg" alt="A brunch sandwich wrapped to take away" loading="lazy" width="600" height="600"><figcaption>Wrapped for the park</figcaption></figure>
+      <figure class="g5"><img src="/img/latte.jpg" alt="A latte with leaf art on a wooden table" loading="lazy" width="600" height="600"><figcaption>Oat milk? Of course</figcaption></figure>
     </div>
   </section>
 ${signup}

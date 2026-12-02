@@ -26,6 +26,7 @@
     if ($("#menuTiles")) menuTiles(d.menu);
     if ($("#secGrid")) sectionPage(d.menu);
     if ($("#bandSlots") || $("#sSlot")) quickSlots();
+    FF.reveal();
   });
 
   /* ---------- opening status ---------- */
@@ -38,6 +39,7 @@
   function strip(st) {
     $("#sWait").textContent = st.asapOpen ? "Ready in about " + st.waitMin + " minutes" : st.paused ? "Ordering is paused" : "Order ahead";
     $("#sWaitSub").textContent = st.asapOpen ? "Cooked to order, or pick a later time" : "Pick a time that suits you";
+    $$(".js-wait").forEach(function (el) { el.textContent = st.asapOpen ? "Ready in about " + st.waitMin + " minutes" : st.orderDay ? "Order ahead for " + st.orderDay.label : "Order ahead for pickup"; });
   }
   function hoursList(st) {
     $("#hours").innerHTML = st.hours.map(function (x) { return '<li class="' + (x.today ? "today " : "") + (x.hours === "Closed" ? "closed" : "") + '"><span>' + esc(x.day) + (x.today ? " (today)" : "") + "</span><span>" + esc(x.hours) + "</span></li>"; }).join("");
