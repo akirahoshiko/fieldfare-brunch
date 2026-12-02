@@ -233,14 +233,20 @@ ${[0, 1].map((n) => `      <ul${n ? ' aria-hidden="true"' : ""}>
   </section>
 
   <!-- Order ahead preview -->
-  <section class="in sec iwt" aria-labelledby="orderTitle">
-    <figure class="iwt-media"><img src="/img/barista.jpg" alt="A barista making coffee at the counter" loading="lazy" width="900" height="1000"></figure>
-    <div class="iwt-tx">
-      <span class="eyebrow">Pickup</span>
-      <h2 id="orderTitle">Choose a pickup time</h2>
-      <p>Choose your food, pick a time, and your order page shows when it's ready. Pay at the counter when you collect.</p>
-      ${slotCard}
-      <a class="link-arrow" href="/pickup">How pickup works ${i("arrow")}</a>
+  <section class="pickup-teaser" aria-labelledby="orderTitle">
+    <div class="in sec iwt">
+      <figure class="iwt-media"><img src="/img/barista.jpg" alt="A barista making coffee at the counter" loading="lazy" width="900" height="1000"><span class="live-badge">${i("clock")}<span id="sSlot">Finding the next pickup…</span></span></figure>
+      <div class="iwt-tx">
+        <span class="eyebrow">Pickup</span>
+        <h2 id="orderTitle">Choose a pickup time</h2>
+        <p>Choose your food, pick a time, and your order page shows when it's ready. Pay at the counter when you collect.</p>
+        <ul class="perks"><li>${i("chef")}Ready in about 15 minutes</li><li>${i("coin")}Pay at the counter</li><li>${i("bag")}No booking fee</li></ul>
+        <div class="slot-card">
+          <div class="qslots" id="bandSlots" role="group" aria-label="Pickup time"><p class="fine">Finding pickup times…</p></div>
+          <p class="fine" id="bandNote">You can change this at checkout.</p>
+        </div>
+        <a class="link-arrow" href="/pickup">How pickup works ${i("arrow")}</a>
+      </div>
     </div>
   </section>
 

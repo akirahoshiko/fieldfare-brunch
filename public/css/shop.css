@@ -901,3 +901,39 @@ dialog.dish{border-radius:18px}
 .iwt-media figcaption{border-radius:10px}
 .lines img{border-radius:8px}
 .sl-dots{border-radius:99px}
+
+/* ---------- chef band: options readable on dark, and lighter ---------- */
+.feat-sec{padding-block:64px}
+.feat{gap:56px;align-items:center}
+.feat-media{aspect-ratio:1/1;max-height:440px}
+.feat-info{gap:14px}
+.feat-sec .checks{display:none}
+.feat-sec .buy,.feat-sec .buy-opts{gap:18px}
+.feat-sec .pill,.feat-sec .choice,.feat-sec .qty{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);color:#F3EEE4}
+.feat-sec .pill em,.feat-sec .choice em{color:rgba(243,238,228,.7)}
+.feat-sec .pill:hover{border-color:var(--gold2)}
+.feat-sec .pill:has(input:checked){background:rgba(227,194,122,.14);border-color:var(--gold2);color:var(--gold2);box-shadow:inset 0 0 0 1px var(--gold2)}
+.feat-sec .pill:has(input:checked) em{color:var(--gold2)}
+.feat-sec .qty button{color:#F3EEE4}
+.feat-sec .qty button:hover:not(:disabled){background:rgba(255,255,255,.1)}
+.feat-sec .qty output{color:#F3EEE4}
+.feat-sec .opt legend{font-size:14px;font-weight:600}
+.feat-sec .buy-row .btn{min-height:46px}
+.feat-sec .allergen{padding:10px 14px;font-size:13.5px}
+@media (max-width:980px){.feat-media{max-height:none;aspect-ratio:4/3}}
+
+/* ---------- home pickup section: cream band, live badge, black time card ---------- */
+.pickup-teaser{background:var(--sage)}
+.pickup-teaser .iwt-media{position:relative}
+.live-badge{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--green);border-radius:10px;padding:9px 14px;font:600 14px/1.2 var(--sans);box-shadow:0 10px 24px -12px rgba(20,18,15,.6)}
+.live-badge svg.i{width:18px;height:18px}
+.perks{list-style:none;margin:2px 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.perks li{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:13.5px;font-weight:500;color:var(--ink)}
+.perks svg.i{width:16px;height:16px;color:var(--gold-text)}
+.pickup-teaser .slot-card{background:var(--green);color:#F3EEE4;box-shadow:0 24px 50px -30px rgba(20,18,15,.7);padding:22px;gap:14px}
+.pickup-teaser .qday{color:var(--gold2);font-size:13px}
+.pickup-teaser .fine{color:rgba(243,238,228,.65)}
+.pickup-teaser .qslot{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:#F3EEE4;box-shadow:none}
+.pickup-teaser .qslot:hover:not([disabled]){border-color:var(--gold2)}
+.pickup-teaser .qslot[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--green);box-shadow:none}
+@media (max-width:749px){.live-badge{left:12px;bottom:12px;font-size:13px;padding:8px 12px}}

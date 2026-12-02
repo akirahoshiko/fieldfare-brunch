@@ -90,7 +90,7 @@
   function quickSlots() {
     fetch("/api/slots").then(function (r) { return r.json(); }).then(function (s) {
       var box = $("#bandSlots"), firstFree = (s.slots || []).filter(function (x) { return !x.full; })[0];
-      if ($("#sSlot")) $("#sSlot").textContent = s.asap ? "Pickup right now" : firstFree ? "Next pickup " + (s.day.label === "today" ? "" : cap(s.day.label) + " ") + firstFree.label : "No pickup times left";
+      if ($("#sSlot")) $("#sSlot").textContent = s.asap ? "Open now · ready in about " + s.asap.waitMin + " min" : firstFree ? "Next pickup: " + s.day.label + ", " + firstFree.label : "No pickup times left today";
       if (!box) return;
       if (s.paused || (!s.asap && !s.slots.length)) { box.innerHTML = '<p class="fine">' + esc(s.message || "There are no pickup times left right now.") + "</p>"; return; }
       var open = s.slots.filter(function (x) { return !x.full; }).slice(0, 6);

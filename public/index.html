@@ -140,19 +140,20 @@
   </section>
 
   <!-- Order ahead preview -->
-  <section class="in sec iwt" aria-labelledby="orderTitle">
-    <figure class="iwt-media"><img src="/img/barista.jpg" alt="A barista making coffee at the counter" loading="lazy" width="900" height="1000"></figure>
-    <div class="iwt-tx">
-      <span class="eyebrow">Pickup</span>
-      <h2 id="orderTitle">Choose a pickup time</h2>
-      <p>Choose your food, pick a time, and your order page shows when it's ready. Pay at the counter when you collect.</p>
-      
-      <div class="slot-card">
-        <h3>When would you like it?</h3>
-        <div class="qslots" id="bandSlots" role="group" aria-label="Pickup time"><p class="fine">Finding pickup times…</p></div>
-        <p class="fine" id="bandNote">You can change this at checkout.</p>
+  <section class="pickup-teaser" aria-labelledby="orderTitle">
+    <div class="in sec iwt">
+      <figure class="iwt-media"><img src="/img/barista.jpg" alt="A barista making coffee at the counter" loading="lazy" width="900" height="1000"><span class="live-badge"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span id="sSlot">Finding the next pickup…</span></span></figure>
+      <div class="iwt-tx">
+        <span class="eyebrow">Pickup</span>
+        <h2 id="orderTitle">Choose a pickup time</h2>
+        <p>Choose your food, pick a time, and your order page shows when it's ready. Pay at the counter when you collect.</p>
+        <ul class="perks"><li><svg class="i" aria-hidden="true"><use href="#i-chef"/></svg>Ready in about 15 minutes</li><li><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg>Pay at the counter</li><li><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>No booking fee</li></ul>
+        <div class="slot-card">
+          <div class="qslots" id="bandSlots" role="group" aria-label="Pickup time"><p class="fine">Finding pickup times…</p></div>
+          <p class="fine" id="bandNote">You can change this at checkout.</p>
+        </div>
+        <a class="link-arrow" href="/pickup">How pickup works <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
-      <a class="link-arrow" href="/pickup">How pickup works <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </section>
 
