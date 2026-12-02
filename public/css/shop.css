@@ -1170,3 +1170,45 @@ p,.lead,.phead-tx p,.iwt-tx>p,.wcard p,.steps4 p{line-height:1.6}
 .legal b{color:var(--ink);font-weight:600}
 .legal a{color:var(--gold-text);text-decoration:underline;text-underline-offset:3px}
 .legal .legal-lead{font-size:17px;color:var(--ink)}
+
+/* mailing list as a dark band, so it stands apart from the cream "find us" section above it */
+.signup{background:var(--green);color:#F3EEE4;border-bottom:1px solid rgba(255,255,255,.08)}
+.signup h2{color:#fff}
+.signup p,.signup .nl-note{color:rgba(243,238,228,.72)}
+.signup .nl-note a{color:var(--gold2)}
+.signup .nl input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25);color:#fff}
+.signup .nl input::placeholder{color:rgba(243,238,228,.55)}
+.signup .nl input:focus{border-color:var(--gold2)}
+.signup .nl-msg{color:var(--gold2)}
+
+/* ======================================================================
+   Classic bistro type: DM Serif Display for headings and names,
+   DM Sans for everything you read or tap. Regular weight, no italics.
+   ====================================================================== */
+h1,h2,h3,h4,
+.logo b,.site-head .logo b,.foot .logo b,
+.slide .banner-box h1,.slide .banner-box .h1,
+.phead h1,.pdp-info h1,.row-head h2,.count-h,.iwt-tx h2,.feat-info h2,.cta-band h2,.signup h2,
+.msec-head h3,.mcard-tx b,.wcard h3,.steps4 h3,.vcard h3,.vcard .h3,
+.pc-title,.tile-tx b,dialog.dish .dbody h3,.pn h3,.done h3,.navd nav a,.legal h2,.iwt-media figcaption b{
+  font-family:var(--serif);font-weight:400;letter-spacing:-.005em}
+.logo b,.site-head .logo b,.foot .logo b{font-size:26px;letter-spacing:0}
+.slide .banner-box h1,.slide .banner-box .h1,.phead h1,.pdp-info h1{font-size:clamp(36px,3.8vw,52px);line-height:1.05}
+.row-head h2,.count-h,.iwt-tx h2,.feat-info h2,.cta-band h2,.signup h2{font-size:clamp(28px,2.6vw,38px);line-height:1.1}
+.mcard-tx b{font-size:26px}
+.wcard h3,.steps4 h3,.vcard h3,.vcard .h3,.legal h2{font-size:23px}
+.pc-title{font-size:19px;line-height:1.2}
+.tile-tx b,.tiles-sec .tiles>.tile:first-child .tile-tx b{font-size:20px}
+dialog.dish .dbody h3{font-size:30px}
+.pn h3{font-size:28px}
+.navd nav a{font-size:26px}
+.msec-head h3{font-size:30px}
+.qa summary{font-weight:500}
+/* small UI stays in the text face */
+.btn,.cart-btn,.links a,.chip,.pill,.qslot,.slot,.price,.pc-tags,.eyebrow,.label,.tag,.badge,.search-list b,.lines .ln,.cartp-dish b,.facet label,.facet select{font-family:var(--sans)}
+.price,.pc-head .price{font-weight:600}
+@media (max-width:749px){
+  .pc-title{font-size:17px}
+  .tile-tx b,.tiles-sec .tiles>.tile:first-child .tile-tx b{font-size:17px}
+  .mcard-tx b{font-size:24px}
+}

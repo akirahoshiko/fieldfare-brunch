@@ -84,3 +84,25 @@ Replaced 2 December 2026 with professional photos from [Pexels](https://www.pexe
 | royale.jpg | [pexels.com/photo/13927333](https://www.pexels.com/photo/13927333/) | Captured by Augustine |
 | as-cover.jpg | [pexels.com/photo/8999080](https://www.pexels.com/photo/8999080/) | makafood |
 | drinks-cover.jpg | [pexels.com/photo/4443492](https://www.pexels.com/photo/4443492/) | Polina Tankilevitch |
+
+Replaced 3 December 2026 with well-framed professional photos from [Pexels](https://www.pexels.com) (Pexels License). These rows replace any earlier row for the same file.
+
+| File | Photo | Photographer (Pexels) |
+|---|---|---|
+| turkish.jpg | [pexels.com/photo/39441316](https://www.pexels.com/photo/39441316/) | jahratreza |
+| royale.jpg | [pexels.com/photo/12961894](https://www.pexels.com/photo/12961894/) | Ruyan Ayten |
+| shakshuka.jpg | [pexels.com/photo/6419606](https://www.pexels.com/photo/6419606/) | Polina Tankilevitch |
+| hashbrown.jpg | [pexels.com/photo/11161469](https://www.pexels.com/photo/11161469/) | Shameel Mukkath |
+| english.jpg | [pexels.com/photo/35928308](https://www.pexels.com/photo/35928308/) | Raj Pillay |
+| frenchtoast2.jpg | [pexels.com/photo/8995199](https://www.pexels.com/photo/8995199/) | I Own My Food Art |
+| beans.jpg | [pexels.com/photo/2935022](https://www.pexels.com/photo/2935022/) | aaronca |
+| suya.jpg | [pexels.com/photo/37183924](https://www.pexels.com/photo/37183924/) | Caio Niceas |
+| chilaquiles.jpg | [pexels.com/photo/19029777](https://www.pexels.com/photo/19029777/) | 23 Audiovisual |
+| tacos.jpg | [pexels.com/photo/28895966](https://www.pexels.com/photo/28895966/) | Nano Erdozain |
+| bibimbap.jpg | [pexels.com/photo/39594967](https://www.pexels.com/photo/39594967/) | shootsaga |
+| flatwhite.jpg | [pexels.com/photo/15483143](https://www.pexels.com/photo/15483143/) | Nathan Poncet |
+| latte2.jpg | [pexels.com/photo/5337017](https://www.pexels.com/photo/5337017/) | Roman Odintsov |
+| icedlatte.jpg | [pexels.com/photo/5322561](https://www.pexels.com/photo/5322561/) | QJ Pioneer |
+| coldbrew.jpg | [pexels.com/photo/18997241](https://www.pexels.com/photo/18997241/) | Shu Kai Chen |
+| croissants.jpg | [pexels.com/photo/32689633](https://www.pexels.com/photo/32689633/) | Marina Endzhirgli |
+| granola2.jpg | [pexels.com/photo/38485734](https://www.pexels.com/photo/38485734/) | Larysa Stratiichuk |

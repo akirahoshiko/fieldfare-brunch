@@ -4,7 +4,7 @@
 import { writeFileSync } from "node:fs";
 
 const SITE = "https://fieldfare-brunch.peaceomachunyiejiga.workers.dev";
-const NAV = [["/menu", "Menu"], ["/pickup", "Order ahead"], ["/about", "About"], ["/visit", "Visit"]];
+const NAV = [["/about", "About"], ["/menu", "Menu"], ["/pickup", "Order ahead"], ["/visit", "Visit"]];
 
 const ICONS = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -55,7 +55,7 @@ function head({ title, desc, path, preload }) {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/shop.css">${preload ? `\n<link rel="preload" as="image" href="${preload}">` : ""}
 </head>
@@ -209,6 +209,17 @@ pages["index.html"] = head({ title: "Fieldfare · Brunch in Stoke Newington", de
     <div class="sl-dots" id="slDots"><button type="button" aria-label="Show slide 1" aria-current="true"></button><button type="button" aria-label="Show slide 2"></button><button type="button" aria-label="Show slide 3"></button></div>
   </section>
 
+  <!-- About preview -->
+  <section class="in sec iwt flip" aria-labelledby="aboutTitle">
+    <figure class="iwt-media"><img src="/img/plating.jpg" alt="Our cook finishing a dish in the kitchen" loading="lazy" width="900" height="1000"><figcaption><b>12</b>seats at one long table</figcaption></figure>
+    <div class="iwt-tx">
+      <span class="eyebrow">Welcome to Fieldfare</span>
+      <h2 id="aboutTitle">A small kitchen with a long table</h2>
+      <p>Fieldfare is a twelve-seat brunch spot on Church Street. Bread from a bakery down the road, coffee roasted in London, and a menu that changes with the seasons.</p>
+      <a class="link-arrow" href="/about">Read our story ${i("arrow")}</a>
+    </div>
+  </section>
+
   <!-- Menu sections -->
   <section class="in sec tiles-sec" aria-labelledby="tilesTitle">
     <div class="row-head"><h2 id="tilesTitle">Browse the menu</h2><a class="link-arrow" href="/menu">See the full menu ${i("arrow")}</a></div>
@@ -250,14 +261,15 @@ pages["index.html"] = head({ title: "Fieldfare · Brunch in Stoke Newington", de
     </div>
   </section>
 
-  <!-- About preview -->
-  <section class="in sec iwt flip" aria-labelledby="aboutTitle">
-    <figure class="iwt-media"><img src="/img/plating.jpg" alt="Our cook finishing a dish in the kitchen" loading="lazy" width="900" height="1000"><figcaption><b>12</b>seats at one long table</figcaption></figure>
-    <div class="iwt-tx">
-      <span class="eyebrow">About us</span>
-      <h2 id="aboutTitle">A small kitchen with a long table</h2>
-      <p>Fieldfare is a twelve-seat brunch spot on Church Street. Bread from a bakery down the road, coffee roasted in London, and a menu that changes with the seasons.</p>
-      <a class="link-arrow" href="/about">Read our story ${i("arrow")}</a>
+  <!-- Photo gallery -->
+  <section class="in sec gallery-sec" aria-labelledby="galTitle">
+    <div class="row-head"><div><span class="eyebrow">Gallery</span><h2 id="galTitle">Inside Fieldfare</h2></div><a class="link-arrow" href="/about">Meet the team ${i("arrow")}</a></div>
+    <div class="gallery">
+      <figure class="g1"><img src="/img/baristas.jpg" alt="Two of our team laughing behind the counter" loading="lazy" width="900" height="900"><figcaption>Our team</figcaption></figure>
+      <figure class="g2"><img src="/img/pour.jpg" alt="Milk being poured into a flat white" loading="lazy" width="600" height="600"><figcaption>Flat white</figcaption></figure>
+      <figure class="g3"><img src="/img/granola.jpg" alt="A granola bowl with yoghurt and blackberries" loading="lazy" width="600" height="600"><figcaption>Granola bowl</figcaption></figure>
+      <figure class="g4"><img src="/img/sandwich.jpg" alt="A brunch sandwich wrapped to take away" loading="lazy" width="600" height="600"><figcaption>Wrapped to take away</figcaption></figure>
+      <figure class="g5"><img src="/img/latte.jpg" alt="A latte with leaf art on a wooden table" loading="lazy" width="600" height="600"><figcaption>Latte</figcaption></figure>
     </div>
   </section>
 
@@ -270,18 +282,6 @@ pages["index.html"] = head({ title: "Fieldfare · Brunch in Stoke Newington", de
         <div class="wcard"><span class="wic">${i("pin")}</span><h3>Church Street, N16</h3><p>Look for the long table in the window. Clissold Park is five minutes away.</p></div>
         <div class="wcard"><span class="wic">${i("train")}</span><h3>Getting here</h3><p>Ten minutes' walk from Stoke Newington station, or the 73, 106 and 393 buses.</p></div>
       </div>
-    </div>
-  </section>
-
-  <!-- Photo gallery -->
-  <section class="in sec gallery-sec" aria-labelledby="galTitle">
-    <div class="row-head"><div><span class="eyebrow">Gallery</span><h2 id="galTitle">Inside Fieldfare</h2></div><a class="link-arrow" href="/about">Meet the team ${i("arrow")}</a></div>
-    <div class="gallery">
-      <figure class="g1"><img src="/img/baristas.jpg" alt="Two of our team laughing behind the counter" loading="lazy" width="900" height="900"><figcaption>Our team</figcaption></figure>
-      <figure class="g2"><img src="/img/pour.jpg" alt="Milk being poured into a flat white" loading="lazy" width="600" height="600"><figcaption>Flat white</figcaption></figure>
-      <figure class="g3"><img src="/img/granola.jpg" alt="A granola bowl with yoghurt and blackberries" loading="lazy" width="600" height="600"><figcaption>Granola bowl</figcaption></figure>
-      <figure class="g4"><img src="/img/sandwich.jpg" alt="A brunch sandwich wrapped to take away" loading="lazy" width="600" height="600"><figcaption>Wrapped to take away</figcaption></figure>
-      <figure class="g5"><img src="/img/latte.jpg" alt="A latte with leaf art on a wooden table" loading="lazy" width="600" height="600"><figcaption>Latte</figcaption></figure>
     </div>
   </section>
 ${signup}
