@@ -393,3 +393,34 @@ dialog.dish .allergen{margin:0}
   .signup-in{padding-block:76px}
   .tiles{gap:14px}
 }
+
+/* ---------- narrower, lighter sections ---------- */
+.in{max-width:1140px}
+@media (min-width:1100px){.in{padding-left:40px;padding-right:40px}}
+.banner-box h1{font-size:clamp(38px,4.2vw,56px)}
+.strip li{font-size:14px}
+.feat,.iwt{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px}
+.iwt.flip{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.feat-media,.iwt-media{aspect-ratio:4/5;max-height:560px}
+.iwt-tx>p{max-width:46ch}
+.tile-media{aspect-ratio:3/4}
+.tile-tx b{font-size:23px}
+.jump{padding:7px 13px;font-size:14px}
+.chip{min-height:34px;font-size:13px}
+.msec{scroll-margin-top:calc(var(--head) + 100px)}
+.msec-head h3{font-size:32px}
+.pgrid{gap:52px 24px}
+.pc-media{aspect-ratio:4/3;border-radius:14px}
+.pc-title{font-size:22px}
+.pc-add{align-self:flex-start;width:auto;min-height:38px;padding:0 16px;font-size:13.5px}
+.pc-add svg.i{width:15px;height:15px}
+.wcard h3{font-size:24px}
+@media (max-width:980px){
+  .feat,.iwt,.iwt.flip{grid-template-columns:1fr}
+  .feat-media,.iwt-media{aspect-ratio:4/3;max-height:none}
+}
+@media (max-width:749px){
+  .pc-media{aspect-ratio:1/1}
+  .pc-add{align-self:stretch;justify-content:center}
+  .pc-title{font-size:19px}
+}
